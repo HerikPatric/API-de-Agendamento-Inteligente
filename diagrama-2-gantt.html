@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figura 2 — Cronograma Gantt | AgendaJá</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0f4f8;min-height:100vh}
+.dg-header{background:linear-gradient(135deg,#0d2137,#1565c0);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dg-back{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:4px;transition:background .15s}
+.dg-back:hover{background:rgba(255,255,255,.15);color:#fff}
+.dg-title{text-align:center;flex:1}
+.dg-title h1{font-size:18px;font-weight:700}
+.dg-title p{font-size:12px;opacity:.75;margin-top:2px}
+.dg-wrap{padding:24px;overflow-x:auto}
+.gantt-card{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.1);padding:28px 32px;min-width:860px}
+.gantt-title{font-size:14px;font-weight:700;color:#0d2137;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.gantt-title span{font-size:12px;color:#718096;font-weight:400}
+
+/* DATE HEADER */
+.g-header{display:grid;grid-template-columns:220px repeat(30,1fr);border-bottom:2px solid #0d2137;padding-bottom:8px;margin-bottom:2px}
+.g-label-head{font-size:11.5px;font-weight:700;color:#0d2137}
+.g-day{font-size:9.5px;color:#718096;text-align:center;writing-mode:vertical-lr;height:40px;display:flex;align-items:center;justify-content:center;transform:rotate(180deg)}
+.g-day.weekend{color:#cbd5e0}
+.g-day.milestone-day{color:#c53030;font-weight:700}
+
+/* SECTION LABELS */
+.phase-header{grid-column:1/-1;background:#e3f0ff;padding:5px 10px;font-size:11.5px;font-weight:700;color:#1565c0;border-left:3px solid #1565c0;margin:6px 0 2px;border-radius:2px}
+
+/* TASK ROWS */
+.g-row{display:grid;grid-template-columns:220px repeat(30,1fr);align-items:center;margin-bottom:3px;min-height:28px}
+.g-row:hover .g-task-label{background:#eef6ff}
+.g-task-label{font-size:12px;color:#2d3748;padding:3px 8px;border-radius:3px;transition:background .1s;line-height:1.3}
+.g-task-label.sub{color:#4a5568;font-size:11.5px;padding-left:20px}
+.g-cell{height:22px;position:relative}
+
+/* BARS */
+.bar{position:absolute;top:2px;height:18px;border-radius:3px;display:flex;align-items:center;padding-left:6px;font-size:9.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.bar-f1{background:linear-gradient(90deg,#1565c0,#1976d2)}
+.bar-f2{background:linear-gradient(90deg,#00695c,#00897b)}
+.bar-f3{background:linear-gradient(90deg,#c62828,#e53935)}
+.bar-f4{background:linear-gradient(90deg,#6a1b9a,#8e24aa)}
+.bar-f5{background:linear-gradient(90deg,#e65100,#ef6c00)}
+
+/* MILESTONE */
+.milestone{position:absolute;top:50%;transform:translateY(-50%);font-size:16px;z-index:2;cursor:default}
+.milestone-label{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#c53030;white-space:nowrap;background:#fff;padding:1px 4px;border-radius:2px;border:1px solid #fc8181}
+
+/* TODAY LINE - Day 9 (June 9) */
+.today-line{position:absolute;top:0;bottom:0;width:2px;background:#e53e3e;opacity:.5;pointer-events:none}
+
+/* WEEKEND SHADE */
+.weekend-bg{background:#fafafa}
+
+.g-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#4a5568}
+.leg-bar{width:32px;height:12px;border-radius:2px}
+.leg-ms{font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="dg-header">
+  <a href="agendaja.html" class="dg-back">← Voltar ao documento</a>
+  <div class="dg-title">
+    <h1>Figura 2 — Cronograma Gantt</h1>
+    <p>AgendaJá — Junho de 2026 (30 dias)</p>
+  </div>
+  <span style="width:120px"></span>
+</div>
+
+<div class="dg-wrap">
+<div class="gantt-card">
+<div class="gantt-title">📅 Cronograma do Projeto — Junho/2026 <span>5 fases · 4 marcos principais</span></div>
+
+<div id="gantt"></div>
+
+<div class="g-legend">
+  <div class="leg-item"><div class="leg-bar bar-f1"></div> Fase 1 — Planejamento e Infraestrutura</div>
+  <div class="leg-item"><div class="leg-bar bar-f2"></div> Fase 2 — Identidade e Acesso</div>
+  <div class="leg-item"><div class="leg-bar bar-f3"></div> Fase 3 — Domínio Central</div>
+  <div class="leg-item"><div class="leg-bar bar-f4"></div> Fase 4 — Notificações e Relatórios</div>
+  <div class="leg-item"><div class="leg-bar bar-f5"></div> Fase 5 — Testes e Entrega</div>
+  <div class="leg-item"><span class="leg-ms">🔷</span> Marco do projeto</div>
+  <div class="leg-item" style="color:#e53e3e"><span class="leg-ms" style="font-size:11px">▎</span> Hoje (09/06)</div>
+</div>
+</div>
+</div>
+
+<div style="text-align:center;padding:14px;font-size:12px;color:#718096;background:#fff;border-top:1px solid #e2e8f0;margin-top:8px">
+  Figura 2 — Cronograma Gantt do AgendaJá &nbsp;|&nbsp; Junho de 2026 &nbsp;|&nbsp; Sistemas de Informação — UTFPR
+</div>
+
+<script>
+const days = Array.from({length:30},(_,i)=>i+1);
+const weekends = new Set([6,7,13,14,20,21,27,28]); // June 2026 weekends (Sat/Sun)
+// June 2026: June 1 = Monday → weekends: 7,8,14,15,21,22,28,29
+const weekendSet = new Set([7,8,14,15,21,22,28,29]);
+
+const phases = [
+  {
+    label:'Fase 1 — Planejamento e Infraestrutura',cls:'bar-f1',
+    tasks:[
+      {name:'Setup Spring Boot + Docker Compose + Git',start:1,end:3},
+      {name:'Modelagem do BD + Flyway migrations',start:3,end:5},
+      {name:'Pipeline de CI (GitHub Actions)',start:4,end:5},
+    ]
+  },
+  {
+    label:'Fase 2 — Módulo de Identidade e Acesso',cls:'bar-f2',
+    tasks:[
+      {name:'Spring Security + configuração JWT',start:6,end:8},
+      {name:'Endpoints /auth/register e /auth/login',start:8,end:10},
+    ]
+  },
+  {
+    label:'Fase 3 — Módulo de Domínio Central',cls:'bar-f3',
+    tasks:[
+      {name:'Entidades JPA + repositórios Spring Data',start:10,end:13},
+      {name:'Motor de agendamento + lock otimista JPA',start:13,end:17},
+      {name:'Endpoints REST de agendamento',start:16,end:18},
+    ]
+  },
+  {
+    label:'Fase 4 — Notificações e Relatórios',cls:'bar-f4',
+    tasks:[
+      {name:'JavaMail + NotificacaoService + Scheduler',start:18,end:20},
+      {name:'Endpoints de relatório (ocupação / no-show)',start:20,end:23},
+    ]
+  },
+  {
+    label:'Fase 5 — Testes, Qualidade e Entrega',cls:'bar-f5',
+    tasks:[
+      {name:'Testes unitários JUnit 5 + Mockito',start:23,end:26},
+      {name:'Testes de integração (Testcontainers)',start:24,end:27},
+      {name:'Swagger + README + Documentação final',start:27,end:30},
+    ]
+  }
+];
+
+const milestones = [
+  {day:5,  label:'M1 — Infra pronta',color:'#1565c0'},
+  {day:10, label:'M2 — Auth pronta',color:'#00695c'},
+  {day:22, label:'M3 — API core',color:'#c62828'},
+  {day:30, label:'M4 — Entrega final',color:'#e65100'},
+];
+
+const col = (d) => `span ${1} / span 1`;
+
+let html = '';
+
+// Header row
+html += '<div class="g-header">';
+html += '<div class="g-label-head">Atividade</div>';
+for(let d=1;d<=30;d++){
+  const isWk = weekendSet.has(d);
+  const isMs = milestones.some(m=>m.day===d);
+  html += `<div class="g-day ${isWk?'weekend':''} ${isMs?'milestone-day':''}">${d}</div>`;
+}
+html += '</div>';
+
+phases.forEach(phase=>{
+  html += `<div class="phase-header">${phase.label}</div>`;
+  phase.tasks.forEach(task=>{
+    html += '<div class="g-row">';
+    html += `<div class="g-task-label sub">${task.name}</div>`;
+    for(let d=1;d<=30;d++){
+      const isStart = d===task.start;
+      const inBar = d>=task.start && d<task.end;
+      const isWk = weekendSet.has(d);
+      html += `<div class="g-cell ${isWk?'weekend-bg':''}">`;
+      if(isStart){
+        const width = `calc(${(task.end-task.start)*100}% + ${(task.end-task.start)*3}px)`;
+        html += `<div class="bar ${phase.cls}" style="width:${width}">${task.name.substring(0,0)}</div>`;
+      }
+      // Milestone diamonds
+      milestones.forEach(ms=>{
+        if(d===ms.day && isStart===false && inBar===false){
+          // rendered below
+        }
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+});
+
+// Milestone row
+html += '<div class="g-row" style="margin-top:12px">';
+html += '<div class="g-task-label" style="font-weight:700;color:#0d2137">🔷 Marcos</div>';
+for(let d=1;d<=30;d++){
+  const ms = milestones.find(m=>m.day===d);
+  html += '<div class="g-cell" style="position:relative">';
+  if(ms){
+    html += `<div class="milestone" title="${ms.label}">
+      <span style="font-size:18px">🔷</span>
+      <div class="milestone-label" style="border-color:${ms.color};color:${ms.color}">${ms.label}</div>
+    </div>`;
+  }
+  // Today line on day 9
+  if(d===9){
+    html += '<div class="today-line" style="left:50%"></div>';
+  }
+  html += '</div>';
+}
+html += '</div>';
+
+document.getElementById('gantt').innerHTML = html;
+</script>
+</body>
+</html>

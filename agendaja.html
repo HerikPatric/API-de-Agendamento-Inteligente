@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgendaJá — Gerenciamento de Projetos</title>
+
+<!-- Fonte serifada (Fraunces) usada pelos títulos no styles.css -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
+
+<!-- Folha de estilo compartilhada -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════ APP HEADER ═══════════════════ -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="traffic-lights" aria-hidden="true">
+      <span class="tl tl-red"></span>
+      <span class="tl tl-yellow"></span>
+      <span class="tl tl-green"></span>
+    </div>
+    <span class="header-title">AgendaJá</span>
+    <nav class="topnav" aria-label="Navegação entre documentos">
+      <a href="agendaja.html"               id="nav-home"  class="nav-pill">📄 Documento</a>
+      <a href="diagrama-1-eap.html"         id="nav-eap"   class="nav-pill">🗂 EAP</a>
+      <a href="diagrama-2-gantt.html"       id="nav-gantt" class="nav-pill">📅 Cronograma</a>
+      <a href="diagrama-3-riscos.html"      id="nav-riscos"class="nav-pill">⚠️ Riscos</a>
+      <a href="diagrama-4-arquitetura.html" id="nav-arq"   class="nav-pill">🏛 Arquitetura</a>
+      <a href="diagrama-5-er.html"          id="nav-er"    class="nav-pill">🗃 Modelo ER</a>
+      <a href="diagrama-6-fluxo.html"       id="nav-fluxo" class="nav-pill">🔄 Fluxo</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" title="Alternar tema" aria-label="Alternar tema claro/escuro">🌗</button>
+  </div>
+</header>
+
+<!-- ═══════════════════ PAGE LAYOUT ═══════════════════ -->
+<div class="page-layout">
+
+  <!-- ─── SIDEBAR ─────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" aria-label="Sumário do documento">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Sumário</span>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sb-item" data-section="sec-1"><span class="sb-icon">①</span>Identificação</a>
+      <a class="sb-item" data-section="sec-2"><span class="sb-icon">②</span>Problema</a>
+      <a class="sb-item" data-section="sec-3"><span class="sb-icon">③</span>Objetivos</a>
+
+      <button class="sb-group-toggle" type="button" aria-expanded="false">
+        <span class="sb-icon">④</span>Planejamento
+        <i class="sb-chevron">›</i>
+      </button>
+      <div class="sb-children">
+        <a class="sb-item sb-child" data-section="sec-4-1">4.1 Escopo</a>
+        <a class="sb-item sb-child" data-section="sec-4-2">4.2 Requisitos</a>
+        <a class="sb-item sb-child" data-section="sec-4-3">4.3 EAP</a>
+        <a class="sb-item sb-child" data-section="sec-4-4">4.4 Cronograma</a>
+        <a class="sb-item sb-child" data-section="sec-4-5">4.5 Metodologia</a>
+        <a class="sb-item sb-child" data-section="sec-4-6">4.6 Riscos</a>
+        <a class="sb-item sb-child" data-section="sec-4-7">4.7 Equipe</a>
+        <a class="sb-item sb-child" data-section="sec-4-8">4.8 Custos</a>
+        <a class="sb-item sb-child" data-section="sec-4-9">4.9 Qualidade</a>
+        <a class="sb-item sb-child" data-section="sec-4-10">4.10 Ferramentas</a>
+      </div>
+
+      <a class="sb-item" data-section="sec-5"><span class="sb-icon">⑤</span>Modelagem</a>
+      <a class="sb-item" data-section="sec-6"><span class="sb-icon">⑥</span>Resultados</a>
+      <a class="sb-item" data-section="sec-7"><span class="sb-icon">⑦</span>Conclusão</a>
+      <a class="sb-item" data-section="sec-refs"><span class="sb-icon">📚</span>Referências</a>
+    </nav>
+  </aside>
+
+  <!-- ─── CONTEÚDO PRINCIPAL ─────────────────────────── -->
+  <div class="main-content">
+
+  <!-- ═══════════════════ COVER ═══════════════════ -->
+  <div class="cover">
+    <div class="cover-badge">Trabalho de Gerenciamento de Projetos</div>
+    <h1>AgendaJá<span>API de Agendamento Inteligente de Serviços</span></h1>
+    <div class="cover-meta">
+      <span>👤 Herik Patric Davi da Silva &nbsp;|&nbsp; RA: 2567890</span>
+      <span>🏛 UTFPR — Sistemas de Informação</span>
+      <span>📅 Junho de 2026</span>
+      <span>🔖 Software back-end (API REST)</span>
+    </div>
+  </div>
+
+<main class="doc-wrap">
+
+<!-- ─── SEÇÃO 1 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-1">
+  <div class="sec-label">Seção 1</div>
+  <h2>Identificação do Projeto</h2>
+
+  <h3>Nome do Projeto</h3>
+  <p><strong>AgendaJá — API de Agendamento Inteligente de Serviços</strong></p>
+
+  <h3>Integrante</h3>
+  <p>Herik Patric Davi da Silva &nbsp;—&nbsp; RA: 2567890</p>
+
+  <h3>Tipo de Projeto</h3>
+  <p>Software back-end (API REST)</p>
+
+  <h3>Área de Aplicação</h3>
+  <p>Prestação de serviços urbanos, com ênfase nos segmentos de saúde (clínicas e consultórios médicos e odontológicos), estética e beleza (salões e barbearias), e prestadores de serviço autônomos em geral.</p>
+
+  <h3>Descrição Geral</h3>
+  <p>O AgendaJá é uma API RESTful desenvolvida com o objetivo de digitalizar e automatizar o processo de agendamento de serviços em estabelecimentos de pequeno e médio porte. O sistema endereça dois problemas recorrentes nesse mercado: o <em>overbooking</em> — situação em que a capacidade de atendimento é excedida pela sobreposição de horários confirmados — e o <em>no-show</em>, caracterizado pela ausência do cliente sem cancelamento prévio, o que resulta em perda direta de receita e ociosidade da agenda profissional.</p>
+  <p>A solução opera como um serviço de back-end independente, expondo endpoints documentados via OpenAPI/Swagger e integrável a qualquer interface de front-end ou aplicativo móvel. A persistência de dados é gerenciada pelo PostgreSQL, com controle de versão de esquema via Flyway, enquanto a autenticação e autorização são implementadas com Spring Security e tokens JWT, garantindo o isolamento adequado entre os perfis de acesso definidos: <strong>ADMIN</strong>, <strong>PROFISSIONAL</strong> e <strong>CLIENTE</strong>.</p>
+
+  <h3>Público-Alvo</h3>
+  <p>O projeto atende a dois públicos distintos, com necessidades complementares.</p>
+  <p>O primeiro público é formado pelos <strong>estabelecimentos e prestadores de serviço</strong> — clínicas, consultórios, barbearias, salões de beleza e profissionais autônomos que oferecem atendimentos com hora marcada. Para esse grupo, o sistema representa uma ferramenta de gestão operacional: permite configurar agendas, definir horários disponíveis, gerenciar profissionais cadastrados e reduzir perdas financeiras decorrentes de ausências não comunicadas, por meio de notificações automatizadas por e-mail integradas ao fluxo de agendamento.</p>
+  <p>O segundo público é composto pelos <strong>clientes finais</strong> que utilizam os serviços oferecidos por esses estabelecimentos. Para eles, o AgendaJá proporciona autonomia no processo de agendamento, com consulta de disponibilidade em tempo real, confirmação imediata e possibilidade de cancelamento dentro das regras estabelecidas pelo prestador, eliminando a dependência de contato telefônico e reduzindo fricções na experiência de marcação.</p>
+</section>
+
+<!-- ─── SEÇÃO 2 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-2">
+  <div class="sec-label">Seção 2</div>
+  <h2>Descrição do Problema</h2>
+
+  <h3>2.1 Problema Identificado</h3>
+  <p>O setor de prestação de serviços no Brasil enfrenta dois problemas operacionais recorrentes que impactam diretamente a rentabilidade e a experiência do cliente: o <em>overbooking</em> e o <em>no-show</em>. O overbooking ocorre quando dois ou mais clientes são atendidos para o mesmo horário junto ao mesmo profissional, seja por falha humana no momento do agendamento ou por ausência de controle de concorrência no sistema utilizado. O no-show, por sua vez, caracteriza-se pela ausência do cliente no horário reservado sem cancelamento prévio, tornando aquela janela de tempo improdutiva e irrecuperável.</p>
+  <p>Para prestadores de pequeno e médio porte — como barbearias, clínicas odontológicas, consultórios médicos e psicológicos, salões de beleza e profissionais autônomos —, esses dois problemas representam perdas financeiras concretas e recorrentes. Um horário vazio por no-show equivale diretamente à perda da receita que seria gerada naquele atendimento, sem possibilidade de compensação imediata. Já o overbooking gera situações de conflito com clientes, danos à reputação do estabelecimento e retrabalho administrativo para remarcações. Estimativas do setor de beleza e estética indicam que taxas de no-show entre <strong>15% e 30%</strong> são comuns em estabelecimentos sem sistema de lembretes automatizados, o que, em uma agenda de oito atendimentos diários, pode representar a perda de dois a três atendimentos por dia.</p>
+
+  <h3>2.2 Contexto</h3>
+  <p>O mercado brasileiro de serviços pessoais é vasto e pulverizado. Segundo dados do SEBRAE, o Brasil conta com mais de 500 mil salões de beleza registrados, além de centenas de milhares de consultórios e clínicas de pequeno porte em todo o território nacional. A grande maioria desses estabelecimentos opera com equipes reduzidas, muitas vezes sem setor administrativo dedicado, e depende de ferramentas informais para o gerenciamento da agenda.</p>
+  <p>Pesquisas de campo e relatos do setor demonstram que WhatsApp, cadernos físicos e planilhas eletrônicas ainda são os recursos mais utilizados para agendamento. Embora essas ferramentas sejam acessíveis e de baixo custo, elas apresentam limitações estruturais sérias: não há validação automática de conflitos de horário, não existe histórico centralizado de atendimentos, e a comunicação com o cliente depende inteiramente da disponibilidade e atenção do responsável pelo agendamento. Em cenários com múltiplos profissionais ou alta demanda, o risco de erro humano cresce proporcionalmente.</p>
+
+  <h3>2.3 Justificativa</h3>
+  <p>A principal limitação das soluções informais não é apenas a falta de funcionalidades, mas a ausência de controle de concorrência. Quando dois clientes tentam reservar o mesmo horário com o mesmo profissional de forma simultânea — situação comum em períodos de alta demanda, como horários de pico ou após a divulgação de promoções —, ferramentas como WhatsApp e planilhas não possuem mecanismo algum para detectar e impedir esse conflito.</p>
+  <p>Uma API REST dedicada resolve esse problema de forma determinística por meio de controle de concorrência a nível de banco de dados. A técnica de <em>lock</em> otimista, implementada via campo de versão (<em>version field</em>) nas entidades JPA, garante que apenas a primeira transação que tenta persistir um agendamento para um dado horário seja bem-sucedida; qualquer tentativa concorrente posterior recebe uma exceção de conflito e é rejeitada com resposta de erro apropriada ao cliente. Isso elimina a possibilidade de overbooking mesmo em cenários de alta concorrência, sem a penalidade de performance associada ao <em>lock</em> pessimista.</p>
+
+  <h3>2.4 Impacto Esperado</h3>
+  <p>A implementação do AgendaJá tem como impactos esperados a eliminação de conflitos de horário por meio da validação automatizada com controle de concorrência; a redução da taxa de no-show mediante o envio de lembretes automáticos por e-mail próximos ao horário do agendamento — prática que, segundo estudos na área de saúde, pode reduzir faltas em até <strong>40%</strong>; e a disponibilização de relatórios de ocupação e taxa de no-show por profissional e período, permitindo ao gestor identificar padrões, otimizar a agenda e tomar decisões baseadas em dados.</p>
+
+  <h3>2.5 Solução Proposta</h3>
+  <p>O AgendaJá é uma API REST desenvolvida com Spring Boot que centraliza o gerenciamento de agendamentos de serviços. A solução implementa controle de concorrência via <em>lock</em> otimista com JPA/Hibernate para garantir a integridade dos horários, autenticação e autorização baseadas em JWT com três perfis de acesso distintos (ADMIN, PROFISSIONAL e CLIENTE), envio automático de e-mails de confirmação e lembrete por meio do Spring Scheduler integrado ao JavaMail, e endpoints de relatório para análise gerencial de ocupação e absenteísmo. A arquitetura stateless e a conteinerização com Docker Compose garantem portabilidade e facilidade de implantação em diferentes ambientes.</p>
+</section>
+
+<!-- ─── SEÇÃO 3 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-3">
+  <div class="sec-label">Seção 3</div>
+  <h2>Objetivos do Projeto</h2>
+
+  <h3>3.1 Objetivo Geral</h3>
+  <p>Desenvolver o AgendaJá, uma API REST de gerenciamento de agendamentos de serviços, com controle de concorrência para prevenção de overbooking, autenticação e autorização baseadas em perfis de acesso via JWT, e notificações automáticas por e-mail, aplicando boas práticas de engenharia de software — incluindo testes automatizados, migrações versionadas de banco de dados e integração contínua — e as metodologias e ferramentas de gerenciamento de projetos estudadas na disciplina.</p>
+
+  <h3>3.2 Objetivos Específicos</h3>
+  <div class="oe-item"><div class="oe-num">OE01</div><div class="oe-text"><strong>Modelar o domínio da aplicação</strong>, definindo as entidades Usuário, Profissional, Cliente, Serviço, Disponibilidade, Agendamento e Notificação, seus atributos, relacionamentos e regras de integridade, materializados em migrações versionadas com Flyway sobre o banco de dados PostgreSQL.</div></div>
+  <div class="oe-item"><div class="oe-num">OE02</div><div class="oe-text"><strong>Implementar o motor de agendamento com controle de concorrência</strong>, utilizando a estratégia de <em>lock</em> otimista via campo de versão em JPA/Hibernate, de modo a garantir que tentativas simultâneas de reserva do mesmo horário resultem em no máximo um agendamento confirmado, eliminando a possibilidade de overbooking.</div></div>
+  <div class="oe-item"><div class="oe-num">OE03</div><div class="oe-text"><strong>Desenvolver o módulo de identidade e controle de acesso</strong>, com autenticação baseada em JWT e autorização diferenciada para os três perfis de acesso — ADMIN, PROFISSIONAL e CLIENTE —, assegurando que cada perfil acesse exclusivamente os recursos e operações a ele permitidos.</div></div>
+  <div class="oe-item"><div class="oe-num">OE04</div><div class="oe-text"><strong>Implementar o módulo de notificações automáticas</strong>, integrando Spring Scheduler e JavaMail para o envio de e-mails de confirmação no momento do agendamento e de lembretes em intervalo configurável antes do horário reservado, visando à redução da taxa de no-show.</div></div>
+  <div class="oe-item"><div class="oe-num">OE05</div><div class="oe-text"><strong>Disponibilizar endpoints de relatório gerencial</strong>, fornecendo ao perfil ADMIN dados consolidados de taxa de ocupação e taxa de no-show por profissional e por período, com o objetivo de subsidiar a tomada de decisão operacional dos gestores dos estabelecimentos.</div></div>
+  <div class="oe-item"><div class="oe-num">OE06</div><div class="oe-text"><strong>Garantir a qualidade do código por meio de testes automatizados</strong>, atingindo cobertura mínima de 80% mensurada pelo JaCoCo, com testes unitários escritos em JUnit 5 e Mockito para a camada de negócio e testes de integração com Testcontainers executados contra uma instância real do PostgreSQL.</div></div>
+  <div class="oe-item"><div class="oe-num">OE07</div><div class="oe-text"><strong>Documentar, conteinerizar e automatizar o ciclo de entrega da API</strong>, gerando documentação interativa e atualizada via OpenAPI/Swagger UI, empacotando o ambiente completo de execução com Docker Compose e configurando pipeline de integração contínua no GitHub Actions para execução automática de build e testes a cada <em>push</em>.</div></div>
+</section>
+
+<!-- ─── SEÇÃO 4.1 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-1">
+  <div class="sec-label">Seção 4.1</div>
+  <h2>Escopo do Projeto</h2>
+
+  <h3>Declaração de Escopo</h3>
+  <p>O AgendaJá consiste no desenvolvimento de uma API REST back-end destinada ao gerenciamento de agendamentos de serviços para prestadores de pequeno e médio porte. O produto final compreende um conjunto de endpoints documentados, protegidos por autenticação JWT, com motor de agendamento dotado de controle de concorrência, módulo de notificações automáticas por e-mail e relatórios gerenciais de ocupação e absenteísmo. O projeto não contempla o desenvolvimento de interfaces gráficas, aplicativos móveis ou integrações com sistemas externos de pagamento ou calendário. O escopo está delimitado à entrega de uma API funcional, testada, documentada e conteinerizada, apta a ser consumida por qualquer cliente HTTP, incluindo o Swagger UI gerado automaticamente pela própria solução.</p>
+
+  <h3>4.1.1 Descrição do Produto</h3>
+  <p>O AgendaJá é uma API REST <em>stateless</em> desenvolvida com Spring Boot, projetada para centralizar e automatizar o processo de agendamento de serviços. A solução permite que estabelecimentos cadastrem seus profissionais, definam os serviços oferecidos e configurem janelas de disponibilidade semanais. Clientes autenticados podem consultar horários disponíveis e realizar agendamentos, enquanto o sistema garante a integridade dos dados por meio de controle de concorrência a nível de persistência. Notificações por e-mail são disparadas automaticamente em momentos-chave do ciclo de vida do agendamento, e relatórios consolidados oferecem visibilidade operacional ao administrador do sistema.</p>
+
+  <h3>4.1.2 Funcionalidades Principais</h3>
+  <h4>Módulo de Identidade e Acesso</h4>
+  <ul>
+    <li>Registro e autenticação de usuários com geração de token JWT</li>
+    <li>Autorização baseada em perfis: ADMIN, PROFISSIONAL e CLIENTE</li>
+    <li>Proteção de endpoints por perfil de acesso via Spring Security</li>
+  </ul>
+  <h4>Módulo de Cadastro e Domínio</h4>
+  <ul>
+    <li>CRUD completo de profissionais, com associação ao perfil de usuário</li>
+    <li>CRUD de serviços vinculados a profissionais, com duração e preço configuráveis</li>
+    <li>CRUD de clientes, com dados de contato para envio de notificações</li>
+    <li>Gerenciamento de disponibilidade semanal por profissional</li>
+  </ul>
+  <h4>Módulo de Agendamento</h4>
+  <ul>
+    <li>Consulta de horários disponíveis para um profissional e serviço em uma data</li>
+    <li>Criação de agendamento com validação de disponibilidade e prevenção de overbooking via <em>lock</em> otimista JPA</li>
+    <li>Cancelamento de agendamento com atualização de status</li>
+    <li>Listagem de agendamentos por profissional, cliente e período</li>
+  </ul>
+  <h4>Módulo de Notificações</h4>
+  <ul>
+    <li>Envio automático de e-mail de confirmação ao cliente no momento do agendamento</li>
+    <li>Envio automático de e-mail de lembrete em intervalo configurável antes do horário reservado</li>
+    <li>Jobs de lembrete gerenciados pelo Spring Scheduler</li>
+  </ul>
+  <h4>Módulo de Relatórios e Infraestrutura</h4>
+  <ul>
+    <li>Relatório de taxa de ocupação por profissional e período</li>
+    <li>Relatório de taxa de no-show por profissional e período</li>
+    <li>Migrações de banco versionadas com Flyway, documentação via OpenAPI/Swagger</li>
+    <li>Testes automatizados com JUnit 5/Mockito/Testcontainers e cobertura pelo JaCoCo (meta ≥ 80%)</li>
+    <li>Ambiente local completo em Docker Compose + pipeline de CI no GitHub Actions</li>
+  </ul>
+
+  <h3>4.1.3 Limites do Projeto</h3>
+  <p>O projeto abrange exclusivamente o desenvolvimento da camada back-end da solução, compreendendo a API, a lógica de negócio, a persistência de dados e os serviços auxiliares de notificação e relatório. A interação com a API durante o desenvolvimento e a avaliação ocorrerá por meio do Swagger UI embutido ou de ferramentas como Postman e Insomnia. O sistema operará sobre uma instância única de banco de dados PostgreSQL, sem suporte a isolamento de dados entre múltiplos estabelecimentos na mesma implantação.</p>
+
+  <h3>4.1.4 Exclusões de Escopo</h3>
+  <p>Os itens a seguir estão explicitamente fora do escopo deste projeto:</p>
+  <ul>
+    <li>Aplicativo móvel (Android ou iOS) ou interface front-end web de qualquer natureza</li>
+    <li>Integração com gateways de pagamento (Stripe, PagSeguro, Mercado Pago ou similares)</li>
+    <li>Comunicação em tempo real via WebSocket ou tecnologia equivalente</li>
+    <li>Sincronização com agendas externas, como Google Calendar ou Outlook Calendar</li>
+    <li>Suporte a múltiplos estabelecimentos em uma única instância (<em>multi-tenancy</em>)</li>
+    <li>Funcionalidades de chat, suporte ao cliente ou sistema de avaliação de atendimentos</li>
+    <li>Painel administrativo visual ou qualquer forma de interface gráfica de usuário</li>
+  </ul>
+</section>
+
+<!-- ─── SEÇÃO 4.2 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-2">
+  <div class="sec-label">Seção 4.2</div>
+  <h2>Requisitos</h2>
+
+  <h3>4.2.1 Requisitos Funcionais</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th>Descrição</th><th style="width:170px">Perfil</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RF01</strong></td><td>O sistema deve permitir o registro de novos usuários com nome, e-mail e senha, associando-os a um perfil (ADMIN, PROFISSIONAL ou CLIENTE).</td><td>ADMIN</td></tr>
+        <tr><td><strong>RF02</strong></td><td>O sistema deve autenticar usuários por e-mail e senha, retornando um token JWT válido para uso nas requisições subsequentes.</td><td>Todos</td></tr>
+        <tr><td><strong>RF03</strong></td><td>O sistema deve rejeitar requisições a endpoints protegidos que não apresentem token JWT válido e não expirado, retornando HTTP 401.</td><td>Todos</td></tr>
+        <tr><td><strong>RF04</strong></td><td>O sistema deve permitir ao ADMIN cadastrar, consultar, atualizar e remover profissionais, incluindo nome, especialidade e biografia.</td><td>ADMIN</td></tr>
+        <tr><td><strong>RF05</strong></td><td>O sistema deve permitir ao ADMIN cadastrar, consultar, atualizar e remover serviços vinculados a um profissional, com nome, duração em minutos e preço.</td><td>ADMIN</td></tr>
+        <tr><td><strong>RF06</strong></td><td>O sistema deve permitir ao ADMIN cadastrar, consultar, atualizar e remover clientes, incluindo nome, e-mail e telefone.</td><td>ADMIN</td></tr>
+        <tr><td><strong>RF07</strong></td><td>O sistema deve permitir ao ADMIN e ao PROFISSIONAL configurar janelas de disponibilidade semanais por profissional, definindo dia da semana, horário de início e horário de término.</td><td>ADMIN / PROFISSIONAL</td></tr>
+        <tr><td><strong>RF08</strong></td><td>O sistema deve permitir ao CLIENTE consultar os horários disponíveis de um profissional para um serviço em uma data específica, considerando a disponibilidade cadastrada e os agendamentos já existentes.</td><td>CLIENTE</td></tr>
+        <tr><td><strong>RF09</strong></td><td>O sistema deve permitir ao CLIENTE criar um agendamento para um profissional, serviço, data e horário disponíveis, validando a ausência de conflito com agendamentos existentes antes de confirmar a reserva.</td><td>CLIENTE</td></tr>
+        <tr><td><strong>RF10</strong></td><td>O sistema deve implementar controle de concorrência via <em>lock</em> otimista (campo <code>version</code> em JPA) no processo de criação de agendamento, garantindo que tentativas simultâneas para o mesmo horário resultem em no máximo uma confirmação, retornando HTTP 409 para as demais.</td><td>Sistema</td></tr>
+        <tr><td><strong>RF11</strong></td><td>O sistema deve permitir ao CLIENTE e ao PROFISSIONAL cancelar um agendamento previamente confirmado, atualizando seu status para CANCELADO.</td><td>CLIENTE / PROFISSIONAL</td></tr>
+        <tr><td><strong>RF12</strong></td><td>O sistema deve enviar automaticamente um e-mail de confirmação ao cliente no momento em que um agendamento for criado com sucesso, contendo data, horário, nome do profissional e serviço contratado.</td><td>Sistema</td></tr>
+        <tr><td><strong>RF13</strong></td><td>O sistema deve enviar automaticamente um e-mail de lembrete ao cliente em intervalo configurável (padrão: 24 horas) antes do horário do agendamento, desde que o status seja CONFIRMADO.</td><td>Sistema</td></tr>
+        <tr><td><strong>RF14</strong></td><td>O sistema deve disponibilizar ao ADMIN e ao PROFISSIONAL o relatório de taxa de ocupação, calculando o percentual de horários disponíveis que foram efetivamente agendados em um período informado.</td><td>ADMIN / PROFISSIONAL</td></tr>
+        <tr><td><strong>RF15</strong></td><td>O sistema deve disponibilizar ao ADMIN e ao PROFISSIONAL o relatório de taxa de no-show, calculando o percentual de agendamentos confirmados em que o cliente não compareceu, por profissional e período.</td><td>ADMIN / PROFISSIONAL</td></tr>
+        <tr><td><strong>RF16</strong></td><td>O sistema deve permitir ao ADMIN e ao PROFISSIONAL consultar o histórico completo de agendamentos com filtros por profissional, cliente, status e intervalo de datas.</td><td>ADMIN / PROFISSIONAL</td></tr>
+        <tr><td><strong>RF17</strong></td><td>O sistema deve expor toda a interface da API documentada e navegável via Swagger UI, gerada automaticamente a partir das anotações OpenAPI presentes no código-fonte.</td><td>Todos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.2.2 Requisitos Não Funcionais</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th style="width:130px">Categoria</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RNF01</strong></td><td>Desempenho</td><td>O sistema deve responder a 95% das requisições em até 500 ms, medido em ambiente local com Docker Compose, excluindo o tempo de envio de e-mail, que ocorre de forma assíncrona.</td></tr>
+        <tr><td><strong>RNF02</strong></td><td>Segurança</td><td>As senhas dos usuários devem ser armazenadas exclusivamente como hash BCrypt. O token JWT deve ter tempo de expiração configurável (padrão: 8 horas) e ser assinado com chave secreta definida via variável de ambiente.</td></tr>
+        <tr><td><strong>RNF03</strong></td><td>Segurança</td><td>A API deve ser projetada para operar sob HTTPS em ambiente de produção. Em ambiente de desenvolvimento local, o uso de HTTP é aceito exclusivamente para fins de testes.</td></tr>
+        <tr><td><strong>RNF04</strong></td><td>Disponibilidade</td><td>O sistema deve ser projetado para atingir disponibilidade de 99% em ambiente de produção, viabilizada pela arquitetura stateless que permite reinicialização sem perda de estado.</td></tr>
+        <tr><td><strong>RNF05</strong></td><td>Manutenibilidade</td><td>O projeto deve manter cobertura de testes automatizados igual ou superior a 80%, mensurada pelo plugin JaCoCo, abrangendo as camadas de serviço e repositório.</td></tr>
+        <tr><td><strong>RNF06</strong></td><td>Portabilidade</td><td>O ambiente completo de execução deve ser inicializável com um único comando via Docker Compose, sem necessidade de configuração manual do ambiente.</td></tr>
+        <tr><td><strong>RNF07</strong></td><td>Escalabilidade</td><td>A API deve ser <em>stateless</em>: nenhuma informação de sessão deve ser armazenada no servidor. Todo o estado de autenticação deve ser transportado pelo token JWT, permitindo escalabilidade horizontal.</td></tr>
+        <tr><td><strong>RNF08</strong></td><td>Observabilidade</td><td>O sistema deve registrar logs estruturados em nível configurável (INFO por padrão, DEBUG sob demanda) para todas as operações críticas: autenticação, criação/cancelamento de agendamentos, envio de e-mails e erros de concorrência.</td></tr>
+        <tr><td><strong>RNF09</strong></td><td>Documentação</td><td>Todos os endpoints da API devem estar documentados com OpenAPI 3, incluindo descrição, parâmetros, exemplos de requisição/resposta e códigos de status esperados, acessíveis via Swagger UI em <code>/swagger-ui.html</code>.</td></tr>
+        <tr><td><strong>RNF10</strong></td><td>Manutenibilidade</td><td>Todas as alterações no esquema do banco de dados devem ser realizadas por meio de scripts de migração versionados com Flyway, garantindo rastreabilidade e reprodutibilidade do ambiente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.2.3 Restrições</h3>
+  <ul>
+    <li>Linguagem Java 21 ou superior (LTS mais recente compatível com Spring Boot 3.x)</li>
+    <li>SGBD exclusivamente PostgreSQL; sem suporte ao banco H2 em produção</li>
+    <li>Prazo de desenvolvimento restrito ao calendário acadêmico do semestre vigente (~10 semanas efetivas)</li>
+    <li>Projeto versionado no GitHub com histórico organizado e pipeline de CI ativo via GitHub Actions</li>
+  </ul>
+
+  <h3>4.2.4 Premissas</h3>
+  <ul>
+    <li>Ambiente de desenvolvimento com Docker e Docker Compose instalados e funcionais</li>
+    <li>Servidor SMTP disponível para testes (Gmail SMTP com <em>App Password</em>)</li>
+    <li>Avaliadores com acesso a navegador web para interação via Swagger UI</li>
+    <li>Equipe com familiaridade prévia com Java e o ecossistema Spring</li>
+  </ul>
+</section>
+
+<!-- ─── SEÇÃO 4.3 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-3">
+  <div class="sec-label">Seção 4.3</div>
+  <h2>Estrutura Analítica do Projeto (EAP/WBS)</h2>
+
+  <p>A Estrutura Analítica do Projeto (EAP), denominada na literatura internacional como <em>Work Breakdown Structure</em> (WBS), é uma ferramenta de decomposição hierárquica do escopo total do trabalho a ser executado. Sua função é subdividir as entregas e o trabalho do projeto em componentes menores e mais gerenciáveis — os pacotes de trabalho (<em>work packages</em>) —, facilitando o planejamento, a atribuição de responsabilidades, o acompanhamento do progresso e o controle de custos e prazos.</p>
+  <p>A EAP do AgendaJá está organizada em <strong>seis pacotes de trabalho de primeiro nível</strong>, cada um agrupando entregas relacionadas por afinidade técnica e funcional.</p>
+
+  <h3>Pacotes de Trabalho</h3>
+  <h4>1. Gerenciamento do Projeto</h4>
+  <ul>
+    <li><strong>1.1 Planejamento</strong> — Elaboração do documento de escopo, levantamento de requisitos, construção da EAP, definição do cronograma (Gantt), identificação e categorização de riscos, e definição da metodologia de desenvolvimento.</li>
+    <li><strong>1.2 Acompanhamento</strong> — Revisão semanal do progresso, atualização do backlog no GitHub Projects, registro do log de atividades no Notion e controle de desvios de escopo ou prazo.</li>
+    <li><strong>1.3 Encerramento</strong> — Consolidação da documentação final, elaboração do relatório de encerramento, preparação dos materiais de apresentação e registro das lições aprendidas.</li>
+  </ul>
+  <h4>2. Infraestrutura e Ambiente</h4>
+  <ul>
+    <li><strong>2.1 Configuração do repositório</strong> — Criação do repositório no GitHub, definição da estratégia de <em>branching</em> (main, develop, feature/*, hotfix/*), configuração do <code>.gitignore</code> e proteção do branch principal.</li>
+    <li><strong>2.2 Setup do projeto Spring Boot</strong> — Inicialização via Spring Initializr, configuração do <code>application.yml</code> com perfis de ambiente (dev, test, prod).</li>
+    <li><strong>2.3 Containerização com Docker Compose</strong> — Criação do <code>Dockerfile</code> e do arquivo <code>docker-compose.yml</code> com os serviços da aplicação e do PostgreSQL.</li>
+    <li><strong>2.4 Migrações de banco com Flyway</strong> — Configuração do Flyway, criação dos scripts de migração iniciais e validação da execução automática na inicialização.</li>
+    <li><strong>2.5 Pipeline de CI com GitHub Actions</strong> — Workflow de integração contínua para execução automática de build e testes a cada <em>push</em>, com publicação do relatório JaCoCo.</li>
+  </ul>
+  <h4>3. Módulo de Identidade e Acesso</h4>
+  <ul>
+    <li><strong>3.1</strong> Modelagem da entidade Usuário e repositório JPA</li>
+    <li><strong>3.2</strong> Configuração do Spring Security (SecurityFilterChain, BCrypt, CSRF off)</li>
+    <li><strong>3.3</strong> Implementação do JWT (geração, assinatura, validação, filtro)</li>
+    <li><strong>3.4</strong> Endpoints de autenticação — <code>POST /auth/register</code> e <code>POST /auth/login</code></li>
+  </ul>
+  <h4>4. Módulo de Domínio Central</h4>
+  <ul>
+    <li><strong>4.1</strong> Entidades e repositórios JPA (Profissional, Cliente, Servico, Disponibilidade, Agendamento com campo <code>version</code>)</li>
+    <li><strong>4.2</strong> CRUDs de cadastro — serviço e controller com validação e tratamento de exceções</li>
+    <li><strong>4.3</strong> Motor de agendamento — <code>AgendamentoService</code> com lock otimista e tratamento de <code>OptimisticLockException</code></li>
+    <li><strong>4.4</strong> Endpoints de agendamento — criação, consulta, listagem com filtros e cancelamento</li>
+  </ul>
+  <h4>5. Módulo de Notificações</h4>
+  <ul>
+    <li><strong>5.1</strong> Configuração do JavaMail e propriedades SMTP</li>
+    <li><strong>5.2</strong> NotificacaoService — e-mails de confirmação e lembrete</li>
+    <li><strong>5.3</strong> Job de lembretes com <code>@Scheduled</code> (Spring Scheduler)</li>
+    <li><strong>5.4</strong> Templates de e-mail para confirmação e lembrete</li>
+  </ul>
+  <h4>6. Módulo de Relatórios e Qualidade</h4>
+  <ul>
+    <li><strong>6.1</strong> Endpoints de relatório (taxa de ocupação e taxa de no-show)</li>
+    <li><strong>6.2</strong> Documentação OpenAPI/Swagger UI</li>
+    <li><strong>6.3</strong> Testes unitários com JUnit 5 e Mockito</li>
+    <li><strong>6.4</strong> Testes de integração com Testcontainers</li>
+    <li><strong>6.5</strong> Relatório de cobertura pelo JaCoCo</li>
+  </ul>
+
+  <div class="fig-block">
+    <a href="diagrama-1-eap.html" class="fig-link" target="_blank">
+      <span class="fig-icon">🌳</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 1 — Abre em nova aba</span>
+        <span class="fig-title">Estrutura Analítica do Projeto (EAP/WBS)</span>
+        <span class="fig-desc">Árvore hierárquica com os 6 pacotes de trabalho e seus componentes</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 1 — EAP/WBS do projeto AgendaJá</p>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 4.4 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-4">
+  <div class="sec-label">Seção 4.4</div>
+  <h2>Cronograma</h2>
+
+  <p>O cronograma do projeto AgendaJá foi estruturado em um período de <strong>30 dias</strong> (junho de 2026), com atividades organizadas em cinco fases sequenciais, com sobreposição pontual entre fases adjacentes onde a dependência técnica permite execução paralela.</p>
+
+  <h3>Fase 1 — Planejamento e Infraestrutura (Dias 1–5)</h3>
+  <p>A fase inicial concentra as atividades de configuração do ambiente de desenvolvimento e da base técnica do projeto: inicialização do Spring Boot, configuração do repositório GitHub com estratégia de <em>branching</em>, criação do <code>docker-compose.yml</code>, configuração do pipeline de CI no GitHub Actions e modelagem do esquema de banco de dados com criação das migrations iniciais via Flyway.</p>
+
+  <h3>Fase 2 — Módulo de Identidade e Acesso (Dias 6–10)</h3>
+  <p>Com a infraestrutura estabelecida, inicia-se o desenvolvimento do módulo de autenticação e autorização: configuração do Spring Security com filtros JWT, implementação do mecanismo de geração e validação de tokens, definição das regras de autorização por perfil e desenvolvimento dos endpoints <code>POST /auth/register</code> e <code>POST /auth/login</code>.</p>
+
+  <h3>Fase 3 — Módulo de Domínio Central (Dias 10–18)</h3>
+  <p>Esta é a fase de maior duração e complexidade técnica. Abrange a implementação de todas as entidades JPA do domínio, seus repositórios Spring Data e as migrations correspondentes. O desenvolvimento do motor de agendamento com controle de concorrência via <em>lock</em> otimista constitui a atividade de maior risco técnico desta fase.</p>
+
+  <h3>Fase 4 — Notificações e Relatórios (Dias 18–22)</h3>
+  <p>Com o domínio central estável, desenvolvem-se os módulos de suporte: configuração do JavaMail com SMTP, implementação do <code>NotificacaoService</code> para envio de e-mails e do job agendado via Spring Scheduler. Na sequência, são implementados os endpoints de relatório de taxa de ocupação e taxa de no-show.</p>
+
+  <h3>Fase 5 — Testes, Qualidade e Entrega (Dias 22–30)</h3>
+  <p>A fase final concentra as atividades de garantia de qualidade: testes unitários com JUnit 5 e Mockito, testes de integração com Testcontainers, meta de cobertura mínima de 80% verificada pelo JaCoCo, revisão e finalização da documentação OpenAPI, elaboração do <code>README.md</code> e preparação dos materiais de apresentação.</p>
+
+  <h3>Marcos Principais</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:60px">#</th><th>Marco</th><th style="width:140px">Data prevista</th></tr></thead>
+      <tbody>
+        <tr><td><strong>M1</strong></td><td>Infraestrutura operacional — ambiente Docker rodando, CI verde, primeiro migration executado</td><td>05/06/2026</td></tr>
+        <tr><td><strong>M2</strong></td><td>Autenticação funcional — login e registro operacionais com JWT validado</td><td>10/06/2026</td></tr>
+        <tr><td><strong>M3</strong></td><td>API core completa — agendamento com lock otimista funcionando, e-mails disparando</td><td>22/06/2026</td></tr>
+        <tr><td><strong>M4</strong></td><td>Entrega final — cobertura ≥ 80%, Swagger publicado, apresentação pronta</td><td>30/06/2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Dependências Críticas</h3>
+  <ul>
+    <li>A <strong>Fase 2</strong> depende da conclusão das migrations iniciais da Fase 1, pois a entidade <code>Usuario</code> precisa existir no banco para que a camada de segurança seja testada.</li>
+    <li>A <strong>Fase 3</strong> depende da conclusão do módulo de identidade, uma vez que todos os endpoints do domínio são protegidos por JWT.</li>
+    <li>O <strong>motor de agendamento</strong> é pré-requisito direto para a Fase 4, pois os relatórios consomem os dados de agendamento persistidos.</li>
+    <li>A <strong>Fase 5</strong> depende da estabilização funcional de todos os módulos anteriores; testes de integração não podem ser finalizados sobre código instável.</li>
+    <li>O <strong>pipeline de CI</strong> é pré-requisito transversal para todas as fases.</li>
+  </ul>
+
+  <div class="fig-block">
+    <a href="diagrama-2-gantt.html" class="fig-link" target="_blank">
+      <span class="fig-icon">📅</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 2 — Abre em nova aba</span>
+        <span class="fig-title">Cronograma — Gráfico de Gantt (Junho 2026)</span>
+        <span class="fig-desc">5 fases com duração, dependências e 4 marcos principais</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 2 — Cronograma Gantt do projeto AgendaJá</p>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 4.5 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-5">
+  <div class="sec-label">Seção 4.5</div>
+  <h2>Metodologia de Desenvolvimento</h2>
+
+  <h3>4.5.1 Metodologia Adotada</h3>
+  <p>A metodologia de desenvolvimento escolhida para o projeto AgendaJá é o <strong>Scrum adaptado</strong>, uma versão simplificada do framework ágil Scrum ajustada às características de uma equipe acadêmica de pequeno porte. A escolha por uma abordagem ágil decorre da natureza incremental e modular da solução proposta, em que cada módulo da API — identidade, domínio central, notificações, relatórios — constitui um incremento funcional independente, testável e demonstrável ao final de cada ciclo.</p>
+
+  <h3>4.5.2 Justificativa</h3>
+  <p>O Scrum se adapta bem ao desenvolvimento de APIs REST por uma razão estrutural: a arquitetura em camadas e módulos favorece a decomposição do trabalho em itens de backlog coesos, com critérios de aceitação claros e verificáveis. Adicionalmente, o contexto acadêmico impõe incertezas inerentes de prazo e disponibilidade, típicas de equipes que conciliam o projeto com outras disciplinas. O Scrum, por trabalhar com planejamento em ciclos curtos e revisão frequente de prioridades, oferece maior resiliência a esses imprevistos.</p>
+
+  <h3>4.5.3 Adaptações para o Contexto Acadêmico</h3>
+  <ul>
+    <li><strong>Sprints de duas semanas</strong> — o projeto é dividido em dois sprints alinhados ao cronograma de quatro semanas.</li>
+    <li><strong>Substituição da Daily Scrum</strong> — reunião diária substituída por registro diário no Notion com três campos: o que foi feito, o que será feito e eventuais impedimentos.</li>
+    <li><strong>Substituição da Sprint Review</strong> — demonstração formal substituída por autoavaliação estruturada ao final de cada sprint.</li>
+    <li><strong>Backlog no GitHub Projects</strong> — issues com labels padronizadas (<code>feature</code>, <code>bug</code>, <code>test</code>, <code>docs</code>, <code>infra</code>) e colunas kanban.</li>
+  </ul>
+
+  <h3>4.5.4 Papéis</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Papel</th><th>Responsável</th><th>Responsabilidades</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Product Owner</strong></td><td>Estudante</td><td>Priorização e manutenção do backlog; definição dos critérios de aceitação de cada item; alinhamento com os objetivos do trabalho acadêmico</td></tr>
+        <tr><td><strong>Scrum Master</strong></td><td>Estudante</td><td>Garantia da aplicação dos rituais adaptados; identificação e remoção de impedimentos técnicos e operacionais; manutenção do log diário</td></tr>
+        <tr><td><strong>Dev Team</strong></td><td>Estudante</td><td>Implementação das funcionalidades, testes, documentação e integração contínua</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.5.5 Fluxo de Trabalho</h3>
+  <div class="flow-steps">
+    <span class="flow-step">Backlog</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Sprint Planning</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Em Desenvolvimento</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Code Review</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Testes (CI)</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Done</span>
+  </div>
+
+  <h4>Estratégia de Branches</h4>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:140px">Branch</th><th>Finalidade</th></tr></thead>
+      <tbody>
+        <tr><td><code>main</code></td><td>Código estável de produção; recebe merge apenas ao final de cada sprint</td></tr>
+        <tr><td><code>develop</code></td><td>Branch de integração contínua; base para todas as features</td></tr>
+        <tr><td><code>feature/*</code></td><td>Desenvolvimento de novas funcionalidades</td></tr>
+        <tr><td><code>hotfix/*</code></td><td>Correções urgentes aplicadas diretamente sobre <code>main</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.5.6 Ferramentas de Apoio</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Ferramenta</th><th>Finalidade no Processo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GitHub Projects</strong></td><td>Kanban do backlog, sprint backlog e acompanhamento de issues</td></tr>
+        <tr><td><strong>GitHub Actions</strong></td><td>Pipeline de CI com execução automática de build e testes a cada push</td></tr>
+        <tr><td><strong>Notion</strong></td><td>Documentação do projeto, log diário e registro de decisões técnicas</td></tr>
+        <tr><td><strong>Draw.io</strong></td><td>Elaboração de diagramas (EAP, arquitetura, fluxogramas)</td></tr>
+        <tr><td><strong>Git / GitHub</strong></td><td>Controle de versão e gestão de branches conforme fluxo definido</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 4.6 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-6">
+  <div class="sec-label">Seção 4.6</div>
+  <h2>Gestão de Riscos</h2>
+
+  <p>A gestão de riscos visa identificar, classificar e planejar respostas a eventos que possam comprometer o prazo, a qualidade ou o escopo do projeto AgendaJá. Os riscos foram categorizados em quatro dimensões — Técnico, Prazo, Qualidade e Externo — e avaliados segundo probabilidade de ocorrência e impacto potencial.</p>
+
+  <h3>4.6.1 Registro de Riscos</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:50px">ID</th><th>Risco</th><th style="width:120px">Categoria</th><th style="width:90px">Prob.</th><th style="width:80px">Impacto</th><th style="width:90px">Nível</th><th>Mitigação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>R01</strong></td><td>Complexidade do lock otimista gera race condition em cenários de carga alta, resultando em overbooking mesmo com a estratégia implementada</td><td>Técnico</td><td><span class="badge badge-high">Alta</span></td><td><span class="badge badge-high">Alto</span></td><td><span class="badge badge-crit">Crítico</span></td><td>Implementar testes de concorrência com múltiplas threads via Testcontainers; validar comportamento da <code>OptimisticLockException</code> com retry controlado</td></tr>
+        <tr><td><strong>R02</strong></td><td>Escopo crescente (scope creep) por adição de funcionalidades não planejadas durante o desenvolvimento</td><td>Prazo</td><td><span class="badge badge-med">Média</span></td><td><span class="badge badge-high">Alto</span></td><td><span class="badge badge-crit">Crítico</span></td><td>Manter o documento de escopo atualizado com exclusões explícitas; qualquer nova funcionalidade passa por avaliação de impacto no cronograma</td></tr>
+        <tr><td><strong>R03</strong></td><td>Falta de tempo por sobrecarga acadêmica (provas, entregas de outras disciplinas) comprimindo o cronograma</td><td>Prazo</td><td><span class="badge badge-high">Alta</span></td><td><span class="badge badge-med">Médio</span></td><td><span class="badge badge-high">Alto</span></td><td>Mapear datas críticas do semestre no início do projeto; priorizar funcionalidades core no backlog</td></tr>
+        <tr><td><strong>R04</strong></td><td>Configuração do servidor SMTP para testes falha por bloqueio de porta, autenticação de dois fatores ou política do provedor</td><td>Técnico / Externo</td><td><span class="badge badge-med">Média</span></td><td><span class="badge badge-med">Médio</span></td><td><span class="badge badge-high">Alto</span></td><td>Usar Gmail SMTP com App Password desde o início; preparar mock do <code>JavaMailSender</code> para testes unitários</td></tr>
+        <tr><td><strong>R05</strong></td><td>Falha no pipeline de CI do GitHub Actions por limite de minutos gratuitos, erro de configuração ou breaking change em action de terceiro</td><td>Técnico</td><td><span class="badge badge-low">Baixa</span></td><td><span class="badge badge-med">Médio</span></td><td><span class="badge badge-med">Moderado</span></td><td>Manter o workflow simples e bem documentado; ter script de execução local dos testes como fallback</td></tr>
+        <tr><td><strong>R06</strong></td><td>Testcontainers com desempenho degradado em máquina sem Docker Desktop, aumentando o tempo de execução dos testes de integração</td><td>Técnico</td><td><span class="badge badge-med">Média</span></td><td><span class="badge badge-low">Baixo</span></td><td><span class="badge badge-med">Moderado</span></td><td>Configurar Testcontainers com <code>reuse</code> de container entre execuções; separar testes de integração em perfil Maven distinto</td></tr>
+        <tr><td><strong>R07</strong></td><td>Biblioteca de dependência descontinuada ou com breaking change em versão minor durante o desenvolvimento</td><td>Técnico</td><td><span class="badge badge-low">Baixa</span></td><td><span class="badge badge-low">Baixo</span></td><td><span class="badge badge-low">Baixo</span></td><td>Fixar versões no <code>pom.xml</code>; evitar dependências com menos de seis meses de maturidade</td></tr>
+        <tr><td><strong>R08</strong></td><td>Mudança de requisito solicitada pelo professor orientador após início do desenvolvimento, exigindo refatoração de módulos já concluídos</td><td>Prazo / Qualidade</td><td><span class="badge badge-low">Baixa</span></td><td><span class="badge badge-high">Alto</span></td><td><span class="badge badge-med">Moderado</span></td><td>Apresentar e validar o documento de escopo com o orientador antes do início da implementação</td></tr>
+        <tr><td><strong>R09</strong></td><td>Falha na modelagem do banco de dados exigindo migrations destrutivas em fase avançada do projeto, com risco de perda de dados de teste</td><td>Técnico</td><td><span class="badge badge-med">Média</span></td><td><span class="badge badge-med">Médio</span></td><td><span class="badge badge-high">Alto</span></td><td>Dedicar tempo adequado à modelagem na Fase 1; revisar o modelo ER antes de iniciar as entidades JPA</td></tr>
+        <tr><td><strong>R10</strong></td><td>Cobertura de testes abaixo de 80% na entrega final, comprometendo o critério de qualidade estabelecido</td><td>Qualidade</td><td><span class="badge badge-med">Média</span></td><td><span class="badge badge-med">Médio</span></td><td><span class="badge badge-high">Alto</span></td><td>Escrever testes em paralelo ao desenvolvimento; monitorar cobertura via JaCoCo a cada push no pipeline de CI</td></tr>
+        <tr><td><strong>R11</strong></td><td>Indisponibilidade do ambiente Docker na máquina de desenvolvimento por atualização de sistema ou conflito de versão</td><td>Técnico / Externo</td><td><span class="badge badge-low">Baixa</span></td><td><span class="badge badge-high">Alto</span></td><td><span class="badge badge-med">Moderado</span></td><td>Documentar versões do Docker e Docker Compose; manter ambiente de backup com PostgreSQL instalado localmente</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.6.2 Estratégia de Monitoramento</h3>
+  <p>O monitoramento dos riscos identificados será realizado de forma sistemática ao longo do projeto por meio de revisão semanal integrada ao planejamento de cada sprint. No início de cada ciclo, o registro de riscos é consultado para verificar se algum risco se materializou, se a probabilidade ou o impacto de riscos existentes sofreu alteração e se novos riscos emergiram. Riscos que evoluírem para nível Crítico ou Alto durante o monitoramento são priorizados imediatamente no backlog do sprint corrente.</p>
+
+  <div class="fig-block">
+    <a href="diagrama-3-riscos.html" class="fig-link" target="_blank">
+      <span class="fig-icon">⚠️</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 3 — Abre em nova aba</span>
+        <span class="fig-title">Matriz de Riscos (Probabilidade × Impacto)</span>
+        <span class="fig-desc">Grid 3×3 com os 11 riscos posicionados por nível de criticidade</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 3 — Matriz de Riscos do projeto AgendaJá</p>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 4.7 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-7">
+  <div class="sec-label">Seção 4.7</div>
+  <h2>Gestão da Equipe</h2>
+
+  <h3>4.7.1 Estrutura da Equipe</h3>
+  <p>O projeto AgendaJá é desenvolvido de forma individual, com todos os papéis concentrados em um único integrante. Essa configuração exige <strong>autogestão disciplinada</strong> como mecanismo central de organização: sem divisão de tarefas entre membros, a estrutura do trabalho se dá no eixo do tempo, com cada fase do cronograma delimitando o domínio de atuação predominante. Ao longo do projeto, o desenvolvedor assume sequencialmente os papéis de analista, arquiteto, desenvolvedor, testador e documentador.</p>
+
+  <h3>4.7.2 Divisão de Responsabilidades por Fase</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Período</th><th>Papel predominante</th><th>Entregas esperadas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Planejamento e Infraestrutura</strong></td><td>01–05/06</td><td>Analista / Arquiteto</td><td>Escopo, EAP, modelo ER, ambiente Docker operacional</td></tr>
+        <tr><td><strong>Identidade e Acesso</strong></td><td>05–10/06</td><td>Desenvolvedor</td><td>Spring Security, JWT, endpoints de autenticação</td></tr>
+        <tr><td><strong>Domínio Central</strong></td><td>10–20/06</td><td>Desenvolvedor</td><td>Entidades JPA, motor de agendamento, lock otimista</td></tr>
+        <tr><td><strong>Notificações e Relatórios</strong></td><td>18–23/06</td><td>Desenvolvedor</td><td>JavaMail, Scheduler, endpoints de relatório</td></tr>
+        <tr><td><strong>Testes e Entrega</strong></td><td>23–30/06</td><td>Testador / Documentador</td><td>JUnit, Testcontainers, Swagger, README, apresentação</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.7.3 Autogestão e Cadência de Trabalho</h3>
+  <ul>
+    <li><strong>Log diário no Notion</strong> — ao início de cada sessão de trabalho: o que foi concluído, o que será feito e eventuais impedimentos.</li>
+    <li><strong>Revisão semanal de sprint</strong> — três perguntas: o sprint está dentro do prazo? Algum risco se materializou? É necessário repriorizar o backlog?</li>
+    <li><strong>Verificação de critérios de aceitação</strong> — ao fim de cada sprint, itens concluídos são verificados sistematicamente, confirmando que o incremento está integrado, testado e documentado.</li>
+  </ul>
+
+  <h3>4.7.4 Ferramentas de Gestão</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Ferramenta</th><th>Uso no projeto</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GitHub Projects</strong></td><td>Backlog e kanban das tarefas; issues com labels por categoria (<code>feature</code>, <code>test</code>, <code>docs</code>, <code>infra</code>, <code>bug</code>)</td></tr>
+        <tr><td><strong>GitHub Issues</strong></td><td>Registro detalhado de cada tarefa com critérios de aceitação, branch associada e status de conclusão</td></tr>
+        <tr><td><strong>Notion</strong></td><td>Log diário de atividades, documentação de decisões técnicas e registro das revisões semanais</td></tr>
+        <tr><td><strong>GitHub Actions</strong></td><td>Feedback automático de qualidade a cada push, compensando a ausência de revisão de pares</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 4.8 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-8">
+  <div class="sec-label">Seção 4.8</div>
+  <h2>Gestão de Custos</h2>
+
+  <p>A gestão de custos do AgendaJá foi conduzida com foco em viabilidade máxima dentro do contexto acadêmico, priorizando ferramentas gratuitas e tecnologias de código aberto em todas as camadas da solução. Por tratar-se de um projeto individual desenvolvido ao longo de quatro semanas, os custos diretos de infraestrutura são essencialmente nulos, sendo o esforço de desenvolvimento o único recurso com custo representativo quando avaliado sob a ótica de mercado.</p>
+
+  <h3>4.8.1 Estimativa de Recursos e Custos</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Recurso</th><th style="width:130px">Tipo</th><th style="width:130px">Custo Estimado</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Horas de desenvolvimento</strong></td><td>Mão de obra</td><td><strong>R$ 2.800,00</strong></td><td>4 semanas × 20 h/semana = 80 horas × R$ 35,00/h (referência: desenvolvedor júnior Java)</td></tr>
+        <tr><td>Infraestrutura de desenvolvimento local</td><td>Infraestrutura</td><td>R$ 0,00</td><td>Execução via Docker Compose em notebook próprio; sem servidor externo</td></tr>
+        <tr><td>PostgreSQL 16</td><td>Infraestrutura</td><td>R$ 0,00</td><td>Open source (licença PostgreSQL); executado como container Docker local</td></tr>
+        <tr><td>Hospedagem para demonstração (Railway / Render)</td><td>Infraestrutura</td><td>R$ 0,00</td><td>Free tier disponível em ambas as plataformas; suficiente para demonstração acadêmica</td></tr>
+        <tr><td>SMTP para notificações</td><td>Infraestrutura</td><td>R$ 0,00</td><td>Gmail SMTP com App Password; quota gratuita de até 500 mensagens/dia</td></tr>
+        <tr><td>GitHub (repositório e versionamento)</td><td>Ferramenta</td><td>R$ 0,00</td><td>Plano Free: repositórios privados ilimitados</td></tr>
+        <tr><td>GitHub Actions (pipeline de CI)</td><td>Ferramenta</td><td>R$ 0,00</td><td>Plano Free: 2.000 min/mês; uso estimado do projeto: 200–400 min/mês</td></tr>
+        <tr><td>GitHub Projects (kanban e backlog)</td><td>Ferramenta</td><td>R$ 0,00</td><td>Incluído no plano GitHub Free</td></tr>
+        <tr><td>Notion (documentação e log)</td><td>Ferramenta</td><td>R$ 0,00</td><td>Plano Free: páginas e blocos ilimitados para uso individual</td></tr>
+        <tr><td>Draw.io (diagramas)</td><td>Ferramenta</td><td>R$ 0,00</td><td>Aplicação web de uso gratuito</td></tr>
+        <tr><td>Spring Boot e ecossistema Spring</td><td>Licença</td><td>R$ 0,00</td><td>Open source sob licença Apache 2.0</td></tr>
+        <tr><td>JUnit 5, Mockito, Testcontainers</td><td>Licença</td><td>R$ 0,00</td><td>Bibliotecas open source integradas via Maven</td></tr>
+        <tr><td>JaCoCo, SpringDoc OpenAPI, Flyway Community</td><td>Licença</td><td>R$ 0,00</td><td>Todas open source (EPL 2.0 / Apache 2.0)</td></tr>
+        <tr><td>Equipamento (notebook próprio)</td><td>Equipamento</td><td>—</td><td>Custo de oportunidade; não contabilizado como despesa direta</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.8.2 Totalização e Comparativo</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Categoria</th><th>Custo Acadêmico Real</th><th>Custo Comercial Estimado</th></tr></thead>
+      <tbody>
+        <tr><td>Mão de obra (desenvolvimento)</td><td>R$ 2.800,00 <sup>¹</sup></td><td>R$ 9.600,00 – R$ 16.000,00 <sup>²</sup></td></tr>
+        <tr><td>Infraestrutura (cloud / hosting)</td><td>R$ 0,00</td><td>R$ 150,00 – R$ 350,00 /mês <sup>³</sup></td></tr>
+        <tr><td>SMTP transacional profissional</td><td>R$ 0,00</td><td>R$ 0,00 – R$ 80,00 /mês <sup>⁴</sup></td></tr>
+        <tr><td>Domínio e certificado SSL</td><td>R$ 0,00</td><td>R$ 60,00 – R$ 120,00 /ano</td></tr>
+        <tr><td>Ferramentas e licenças</td><td>R$ 0,00</td><td>R$ 0,00 <sup>⁵</sup></td></tr>
+        <tr style="background:var(--sky);font-weight:700"><td>Total estimado</td><td>R$ 2.800,00</td><td>R$ 10.000,00 – R$ 17.000,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnotes">
+    <p><sup>¹</sup> Valor de referência para fins comparativos; custo real ao aluno é zero em termos diretos.</p>
+    <p><sup>²</sup> Estimativa para desenvolvedor pleno (R$ 120/h) ou sênior (R$ 200/h) × 80h em contrato comercial.</p>
+    <p><sup>³</sup> Ex.: Railway pago, Render pago ou DigitalOcean Droplet + banco gerenciado.</p>
+    <p><sup>⁴</sup> Ex.: Mailgun, SendGrid — planos pagos para volumes superiores ao free tier.</p>
+    <p><sup>⁵</sup> A stack é inteiramente open source, sem custo de licenciamento mesmo em uso comercial.</p>
+  </div>
+
+  <h3>4.8.3 Estratégia de Contenção de Custos</h3>
+  <p>A estratégia central de contenção de custos fundamenta-se no uso deliberado e sistemático de ferramentas gratuitas e software de código aberto em todas as camadas da solução. Essa escolha não representa uma concessão de qualidade: o ecossistema Spring Boot é amplamente adotado pela indústria; o PostgreSQL é utilizado por empresas de todos os portes; e as ferramentas de CI/CD e gestão de código do GitHub são padrão de mercado, disponíveis gratuitamente dentro dos limites do plano Free. A execução local via Docker Compose elimina qualquer custo de infraestrutura durante o desenvolvimento, ao mesmo tempo que garante paridade entre os ambientes local e de produção, reduzindo o risco de falhas decorrentes de diferenças de configuração.</p>
+</section>
+
+<!-- ─── SEÇÃO 4.9 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-9">
+  <div class="sec-label">Seção 4.9</div>
+  <h2>Qualidade do Projeto</h2>
+
+  <p>A qualidade do AgendaJá é tratada como uma dimensão transversal ao desenvolvimento, não como uma etapa isolada ao final do ciclo. Os critérios, estratégias e indicadores descritos a seguir orientam todas as fases do projeto.</p>
+
+  <h3>4.9.1 Critérios de Qualidade de Código</h3>
+  <ul>
+    <li><strong>Cobertura de testes mínima de 80%</strong> — mensurada pelo plugin JaCoCo, com regra de falha de build configurada para bloquear merge abaixo desse limiar na camada de serviço.</li>
+    <li><strong>Ausência de vulnerabilidades críticas</strong> — checklist básico OWASP: senhas como hash BCrypt, JWT assinado com chave via variável de ambiente, validação rigorosa de entrada.</li>
+    <li><strong>Conformidade com o padrão REST</strong> — verbos HTTP semanticamente corretos, status codes adequados (<code>201</code>, <code>204</code>, <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>), nomenclatura de recursos no plural e em minúsculas.</li>
+    <li><strong>Validação de entrada em todos os endpoints</strong> — Bean Validation com <code>@NotBlank</code>, <code>@NotNull</code>, <code>@Email</code>, <code>@Size</code>, <code>@Min</code> nos DTOs.</li>
+    <li><strong>Tratamento global de exceções</strong> — um único <code>@ControllerAdvice</code> (<code>GlobalExceptionHandler</code>) com resposta JSON padronizada contendo <code>timestamp</code>, <code>status</code>, <code>error</code> e <code>message</code>.</li>
+  </ul>
+
+  <h3>4.9.2 Estratégias de Validação</h3>
+  <ul>
+    <li><strong>Testes unitários com JUnit 5 e Mockito</strong> — isolam as classes de serviço usando mocks para repositórios JPA, <code>JavaMailSender</code> e <code>Clock</code>; foco no <code>AgendamentoService</code> (caminho feliz e exceções).</li>
+    <li><strong>Testes de integração com Testcontainers</strong> — verificam os fluxos completos contra uma instância real do PostgreSQL, configurado com <code>reuse = true</code> para reduzir tempo de execução.</li>
+    <li><strong>Validação da especificação OpenAPI</strong> — conformidade da documentação com a implementação; endpoints ausentes ou parâmetros sem descrição tratados como defeitos.</li>
+    <li><strong>Revisão manual com checklist de merge</strong> — CI verde, cobertura dentro da meta, ausência de código comentado, todos os endpoints documentados, ausência de credenciais expostas.</li>
+  </ul>
+
+  <h3>4.9.3 Testes Previstos</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:60px">ID</th><th>Cenário</th><th style="width:120px">Tipo</th><th>Resultado Esperado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CT01</strong></td><td>Agendamento bem-sucedido: cliente autenticado reserva horário disponível com profissional e serviço válidos</td><td>Integração</td><td>HTTP 201; agendamento persistido com status CONFIRMADO; e-mail de confirmação enfileirado</td></tr>
+        <tr><td><strong>CT02</strong></td><td>Overbooking simultâneo: duas requisições concorrentes para o mesmo profissional, serviço e horário</td><td>Integração</td><td>Apenas uma retorna HTTP 201; a outra retorna HTTP 409 com mensagem "Horário já reservado"</td></tr>
+        <tr><td><strong>CT03</strong></td><td>Autenticação com token JWT inválido ou expirado</td><td>Unitário e Integração</td><td>HTTP 401 com corpo de erro padronizado; nenhum dado retornado</td></tr>
+        <tr><td><strong>CT04</strong></td><td>Agendamento fora da janela de disponibilidade do profissional</td><td>Integração</td><td>HTTP 409 ou HTTP 422 com mensagem de indisponibilidade; nenhum registro criado</td></tr>
+        <tr><td><strong>CT05</strong></td><td>Envio de e-mail de confirmação após criação de agendamento</td><td>Unitário (mock)</td><td><code>JavaMailSender.send()</code> invocado exatamente uma vez; entidade <code>Notificacao</code> persistida com <code>sucesso = true</code></td></tr>
+        <tr><td><strong>CT06</strong></td><td>Envio de lembrete pelo job agendado</td><td>Unitário (mock)</td><td>Job identifica agendamentos CONFIRMADOS dentro da janela configurada e invoca o envio de lembrete</td></tr>
+        <tr><td><strong>CT07</strong></td><td>Cancelamento de agendamento pelo CLIENTE</td><td>Integração</td><td>HTTP 200; status atualizado para CANCELADO; agendamento não aparece em consultas de disponibilidade</td></tr>
+        <tr><td><strong>CT08</strong></td><td>Acesso a endpoint restrito por perfil com perfil insuficiente</td><td>Integração</td><td>HTTP 403 com corpo de erro padronizado; operação não realizada</td></tr>
+        <tr><td><strong>CT09</strong></td><td>Registro de usuário com e-mail já existente</td><td>Integração</td><td>HTTP 409 com mensagem de conflito; nenhum usuário duplicado criado</td></tr>
+        <tr><td><strong>CT10</strong></td><td>Requisição com campos obrigatórios ausentes ou inválidos</td><td>Unitário e Integração</td><td>HTTP 400 com mapa de erros por campo; nenhuma persistência realizada</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.9.4 Indicadores de Sucesso</h3>
+  <ul>
+    <li><strong>Build verde contínuo no GitHub Actions</strong> — o pipeline deve concluir com sucesso em todos os commits integrados ao branch <code>develop</code> e, obrigatoriamente, em todos os merges para <code>main</code>.</li>
+    <li><strong>Cobertura de testes ≥ 80% reportada pelo JaCoCo</strong> — o relatório HTML gerado como artefato do pipeline constitui a evidência formal desse indicador.</li>
+    <li><strong>Todos os endpoints documentados no Swagger UI</strong> — a navegação em <code>/swagger-ui.html</code> deve revelar todos os endpoints implementados com exemplos corretos.</li>
+    <li><strong>Zero overbooking em teste de carga concorrente</strong> — cenário CT02 deve resultar em exatamente um agendamento confirmado no banco de dados.</li>
+  </ul>
+</section>
+
+<!-- ─── SEÇÃO 4.10 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-4-10">
+  <div class="sec-label">Seção 4.10</div>
+  <h2>Ferramentas Utilizadas</h2>
+
+  <p>O conjunto de ferramentas foi selecionado com base em três critérios: aderência ao ecossistema Java/Spring predominante no mercado brasileiro de desenvolvimento back-end, disponibilidade gratuita ou em planos free compatíveis com o contexto acadêmico, e integração nativa entre os componentes.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Ferramenta</th><th style="width:160px">Categoria</th><th>Finalidade no Projeto</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IntelliJ IDEA Community</strong></td><td>IDE</td><td>Ambiente de desenvolvimento principal; suporte nativo ao ecossistema Spring Boot, refatoração, depuração e integração com Maven e Docker</td></tr>
+        <tr><td><strong>Spring Boot 3.x</strong></td><td>Framework</td><td>Framework principal da aplicação; orquestra todos os módulos — Web, Security, Data JPA, Scheduler, Mail — por meio de autoconfiguração</td></tr>
+        <tr><td><strong>Spring Web (REST)</strong></td><td>Framework</td><td>Implementação dos controllers REST, mapeamento de endpoints e serialização JSON via Jackson</td></tr>
+        <tr><td><strong>Spring Security + JWT</strong></td><td>Framework / Segurança</td><td>Autenticação stateless com tokens JWT e autorização baseada em perfis (ADMIN, PROFISSIONAL, CLIENTE)</td></tr>
+        <tr><td><strong>Spring Data JPA / Hibernate</strong></td><td>Framework / Persistência</td><td>Abstração da camada de persistência com repositórios declarativos e suporte ao lock otimista via <code>@Version</code></td></tr>
+        <tr><td><strong>Bean Validation (Jakarta)</strong></td><td>Framework</td><td>Validação declarativa de entrada nos DTOs com integração automática ao Spring MVC</td></tr>
+        <tr><td><strong>Spring Scheduler + JavaMail</strong></td><td>Framework</td><td>Agendamento de jobs periódicos para envio de lembretes e integração com servidor SMTP</td></tr>
+        <tr><td><strong>PostgreSQL 16</strong></td><td>Banco de dados</td><td>SGBD relacional principal; suporta transações ACID e é executado como container Docker</td></tr>
+        <tr><td><strong>Flyway</strong></td><td>Migrações de banco</td><td>Versionamento e execução automática de scripts de migração do esquema do banco de dados</td></tr>
+        <tr><td><strong>Docker + Docker Compose</strong></td><td>Infraestrutura</td><td>Containerização da aplicação e do PostgreSQL; ambiente completo com um único comando</td></tr>
+        <tr><td><strong>GitHub</strong></td><td>Controle de versão</td><td>Hospedagem do repositório, histórico de commits e gestão de branches e pull requests</td></tr>
+        <tr><td><strong>GitHub Actions</strong></td><td>CI/CD</td><td>Pipeline de integração contínua: build automático, testes e publicação do relatório JaCoCo</td></tr>
+        <tr><td><strong>GitHub Projects</strong></td><td>Gestão de tarefas</td><td>Kanban do backlog e do sprint backlog; rastreamento de issues com labels por categoria</td></tr>
+        <tr><td><strong>OpenAPI 3 / Swagger UI</strong></td><td>Documentação</td><td>Geração automática da especificação da API via SpringDoc; interface web em <code>/swagger-ui.html</code></td></tr>
+        <tr><td><strong>JUnit 5 + Mockito</strong></td><td>Testes unitários</td><td>Escrita e execução de testes de unidade para as classes de serviço</td></tr>
+        <tr><td><strong>Testcontainers</strong></td><td>Testes de integração</td><td>Provisionamento de container PostgreSQL real durante a execução dos testes de integração</td></tr>
+        <tr><td><strong>JaCoCo</strong></td><td>Qualidade / Cobertura</td><td>Mensuração e relatório de cobertura de testes; integrado ao Maven e ao pipeline de CI</td></tr>
+        <tr><td><strong>Notion</strong></td><td>Documentação / Gestão</td><td>Log diário de atividades, documentação de decisões técnicas e acompanhamento das revisões semanais</td></tr>
+        <tr><td><strong>Draw.io</strong></td><td>Diagramas</td><td>Elaboração dos diagramas do trabalho acadêmico: EAP, arquitetura, fluxograma e modelo ER</td></tr>
+        <tr><td><strong>Postman / Insomnia</strong></td><td>Testes manuais</td><td>Execução e validação manual de endpoints durante o desenvolvimento</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Alinhamento com o Mercado</h3>
+  <p>O conjunto de ferramentas adotado no AgendaJá reflete com precisão o ecossistema tecnológico predominante no desenvolvimento back-end Java no Brasil e no mercado internacional. O Spring Boot é o framework Java mais utilizado em aplicações corporativas e startups de tecnologia, e o domínio de seu ecossistema — Spring Security, Spring Data JPA, Spring Scheduler — é requisito recorrente em vagas de desenvolvedor Java de todos os níveis de senioridade. A combinação de PostgreSQL, Docker Compose, GitHub Actions e JUnit com Testcontainers representa uma stack madura, amplamente documentada e diretamente aplicável a projetos profissionais.</p>
+</section>
+
+<!-- ─── SEÇÃO 5 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-5">
+  <div class="sec-label">Seção 5</div>
+  <h2>Protótipo ou Modelagem</h2>
+
+  <h3>5.1 Arquitetura do Sistema</h3>
+  <p>O AgendaJá adota uma arquitetura em camadas inspirada no padrão clássico de aplicações Spring Boot, com separação clara de responsabilidades entre os componentes de apresentação, negócio e persistência, complementada por uma camada transversal que provê serviços compartilhados de segurança, tratamento de erros e agendamento.</p>
+
+  <h4>Camada de Apresentação — Controllers REST</h4>
+  <p>Responsáveis por receber as requisições HTTP, extrair e validar os parâmetros de entrada por meio do Bean Validation e delegar o processamento à camada de negócio. Não contêm lógica de domínio. Controllers: <code>AuthController</code>, <code>AgendamentoController</code>, <code>ProfissionalController</code>, <code>ClienteController</code>, <code>ServicoController</code>, <code>DisponibilidadeController</code> e <code>RelatorioController</code>.</p>
+
+  <h4>Camada de Negócio — Services</h4>
+  <p>Concentra todas as regras de domínio da aplicação. O <code>AgendamentoService</code> é o componente de maior complexidade: encapsula a lógica de verificação de disponibilidade, a detecção de conflito de horário e a criação de agendamentos com proteção contra overbooking via <em>lock</em> otimista JPA, capturando a <code>OptimisticLockException</code> e convertendo-a em HTTP 409. Todos os métodos de escrita são delimitados por transações gerenciadas pelo Spring (<code>@Transactional</code>).</p>
+
+  <h4>Camada de Persistência — Repositories e PostgreSQL</h4>
+  <p>Implementada com Spring Data JPA, que provê repositórios declarativos para cada entidade do domínio. O PostgreSQL 16 é executado como container Docker gerenciado pelo Docker Compose. O Flyway aplica os scripts de migração automaticamente a cada inicialização, garantindo rastreabilidade e reprodutibilidade do ambiente.</p>
+
+  <h4>Camada Transversal</h4>
+  <p>Reúne o <code>JwtAuthenticationFilter</code> (valida o token JWT e popula o contexto de segurança), o <code>GlobalExceptionHandler</code> (<code>@ControllerAdvice</code> que centraliza o tratamento de exceções em respostas JSON padronizadas) e o Spring Scheduler (jobs periódicos de lembretes, executados de forma assíncrona).</p>
+
+  <div class="fig-block">
+    <a href="diagrama-4-arquitetura.html" class="fig-link" target="_blank">
+      <span class="fig-icon">🏗️</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 4 — Abre em nova aba</span>
+        <span class="fig-title">Diagrama de Arquitetura do Sistema</span>
+        <span class="fig-desc">Arquitetura em 6 camadas com integrações SMTP e Docker Compose</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 4 — Arquitetura em camadas do AgendaJá</p>
+  </div>
+
+  <h3>5.2 Modelo Entidade-Relacionamento</h3>
+  <p>O modelo de dados é composto por sete entidades principais. A entidade <strong>AGENDAMENTO</strong> carrega o campo <code>version</code> (inteiro, padrão 0) responsável pelo mecanismo de <em>lock</em> otimista do JPA/Hibernate. Toda tentativa de persistir dois agendamentos sobrepostos para o mesmo profissional resultará em <code>OptimisticLockException</code> para a segunda transação.</p>
+
+  <ul>
+    <li><strong>USUARIO</strong> — <code>id</code> (UUID, PK), <code>nome</code>, <code>email</code> (único), <code>passwordHash</code> (BCrypt), <code>role</code> (ADMIN/PROFISSIONAL/CLIENTE), <code>criadoEm</code></li>
+    <li><strong>PROFISSIONAL</strong> — <code>id</code>, <code>usuarioId</code> (FK), <code>especialidade</code>, <code>bio</code>. Relação 1:1 com USUARIO (perfil PROFISSIONAL)</li>
+    <li><strong>CLIENTE</strong> — <code>id</code>, <code>usuarioId</code> (FK), <code>telefone</code>. Relação 1:1 com USUARIO (perfil CLIENTE)</li>
+    <li><strong>SERVICO</strong> — <code>id</code>, <code>profissionalId</code> (FK), <code>nome</code>, <code>duracaoMinutos</code>, <code>preco</code>, <code>ativo</code>. Relação N:1 com PROFISSIONAL</li>
+    <li><strong>DISPONIBILIDADE</strong> — <code>id</code>, <code>profissionalId</code> (FK), <code>diaSemana</code> (enum), <code>horaInicio</code>, <code>horaFim</code>. Relação N:1 com PROFISSIONAL</li>
+    <li><strong>AGENDAMENTO</strong> — <code>id</code>, <code>profissionalId</code> (FK), <code>clienteId</code> (FK), <code>servicoId</code> (FK), <code>dataHoraInicio</code>, <code>dataHoraFim</code>, <code>status</code> (CONFIRMADO/CANCELADO/NO_SHOW), <code>criadoEm</code>, <strong><code>version</code></strong> (lock otimista)</li>
+    <li><strong>NOTIFICACAO</strong> — <code>id</code>, <code>agendamentoId</code> (FK), <code>tipo</code> (CONFIRMACAO/LEMBRETE), <code>enviadaEm</code>, <code>sucesso</code>. Relação N:1 com AGENDAMENTO</li>
+  </ul>
+
+  <div class="fig-block">
+    <a href="diagrama-5-er.html" class="fig-link" target="_blank">
+      <span class="fig-icon">🗄️</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 5 — Abre em nova aba</span>
+        <span class="fig-title">Modelo Entidade-Relacionamento (ER)</span>
+        <span class="fig-desc">7 entidades JPA com atributos, chaves primárias, FKs e cardinalidades</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 5 — Modelo ER do AgendaJá</p>
+  </div>
+
+  <h3>5.3 Fluxograma do Processo de Agendamento</h3>
+  <p>O fluxo se inicia com <code>POST /agendamentos</code>. O <code>JwtAuthenticationFilter</code> valida o token — se inválido, retorna HTTP 401. O Bean Validation verifica os campos — se inválido, retorna HTTP 400. O <code>AgendamentoService</code> consulta a disponibilidade do profissional — se indisponível, retorna HTTP 409. O serviço verifica conflitos de horário; se o horário estiver livre, persiste o agendamento com <code>version = 0</code>. Se uma transação concorrente tentar o mesmo horário, o Hibernate lança <code>OptimisticLockException</code>, capturada e convertida em HTTP 409. Com persistência bem-sucedida, o <code>NotificacaoService</code> é acionado assincronamente para disparar o e-mail, e a API retorna HTTP 201 com o DTO do agendamento.</p>
+
+  <div class="fig-block">
+    <a href="diagrama-6-fluxo.html" class="fig-link" target="_blank">
+      <span class="fig-icon">🔄</span>
+      <div class="fig-content">
+        <span class="fig-label">Figura 6 — Abre em nova aba</span>
+        <span class="fig-title">Fluxo de Agendamento</span>
+        <span class="fig-desc">Fluxograma completo do processo POST /agendamentos com todos os pontos de decisão</span>
+      </div>
+      <span class="fig-arrow">→</span>
+    </a>
+    <p class="fig-caption">Figura 6 — Fluxograma de criação de agendamento no AgendaJá</p>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO 6 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-6">
+  <div class="sec-label">Seção 6</div>
+  <h2>Resultados Esperados</h2>
+
+  <h3>6.1 Benefícios Diretos</h3>
+  <p>O principal benefício funcional do AgendaJá é a <strong>eliminação determinística do overbooking</strong>. Ao implementar o controle de concorrência via <em>lock</em> otimista a nível de persistência, o sistema garante matematicamente que dois agendamentos sobrepostos para o mesmo profissional não coexistam no banco de dados, independentemente do volume de requisições simultâneas. Esse benefício representa uma solução estrutural para um problema que, nas ferramentas informais hoje utilizadas — WhatsApp, cadernos físicos, planilhas —, só pode ser mitigado pela atenção humana permanente, portanto sujeita a falhas.</p>
+  <p>O segundo benefício direto é a <strong>redução do no-show por meio de notificações automáticas</strong>. O módulo de lembretes por e-mail atua diretamente sobre a causa mais comum do absenteísmo: o esquecimento. A automação elimina a dependência do prestador de entrar em contato manualmente com cada cliente, liberando tempo operacional e garantindo consistência no processo de comunicação.</p>
+  <p>O terceiro benefício é a <strong>disponibilização de visibilidade gerencial</strong> por meio dos relatórios de taxa de ocupação e de no-show por profissional e período, substituindo percepção subjetiva por métricas concretas extraídas diretamente dos dados operacionais do sistema.</p>
+
+  <h3>6.2 Impactos Esperados</h3>
+  <p>Estudos conduzidos no setor de saúde indicam que lembretes automatizados por e-mail ou SMS reduzem a taxa de absenteísmo entre <strong>30% e 50%</strong> em relação a agendamentos sem qualquer comunicação prévia. Aplicando a estimativa conservadora de 30% a um estabelecimento com agenda de oito atendimentos diários e taxa de no-show de 20%, o resultado seria a recuperação de aproximadamente 0,5 atendimento por dia, ou 10 a 11 atendimentos por mês. Ao valor médio de R$ 60,00 por atendimento, esse ganho representa cerca de <strong>R$ 600,00 a R$ 700,00 mensais</strong> de receita preservada por estabelecimento.</p>
+  <p>Quanto ao overbooking, o impacto esperado é de <strong>eliminação total</strong> nos fluxos gerenciados pela API, uma vez que o mecanismo de <em>lock</em> otimista não depende de disciplina humana para operar corretamente. Adicionalmente, estima-se uma redução expressiva no tempo administrativo dedicado ao gerenciamento manual de agendas: a automação do processo de confirmação e lembrete elimina rotinas repetitivas que podem consumir 30 a 60 minutos diários de trabalho em estabelecimentos de médio porte.</p>
+
+  <h3>6.3 Viabilidade</h3>
+  <p><strong>Viabilidade técnica.</strong> A solução é construída integralmente sobre tecnologias maduras, amplamente documentadas e com ampla adoção pela indústria. O Spring Boot possui mais de uma década de evolução contínua, suporte ativo e uma comunidade global de contribuidores. Não há dependência de tecnologias experimentais ou com risco de descontinuidade, e toda a stack é de código aberto, sem restrições de licença para uso acadêmico ou comercial.</p>
+  <p><strong>Viabilidade econômica.</strong> O custo direto de infraestrutura para o MVP é zero. Para uma eventual implantação comercial, os custos seriam de baixa magnitude — estimados entre R$ 150,00 e R$ 350,00 mensais para hospedagem em nuvem com banco de dados gerenciado —, tornando o modelo economicamente viável para qualquer prestador de pequeno e médio porte.</p>
+  <p><strong>Viabilidade operacional.</strong> A containerização com Docker Compose garante que o ambiente completo seja inicializado com um único comando, sem necessidade de configuração manual. A arquitetura stateless permite escalabilidade horizontal sem reconfiguração, e as migrações automáticas do Flyway garantem que atualizações do esquema sejam aplicadas de forma controlada e rastreável.</p>
+
+  <h3>6.4 Roadmap Pós-MVP</h3>
+  <ul>
+    <li><strong>Interface para o usuário final</strong> — front-end em React ou aplicativo móvel em React Native consumindo a API existente.</li>
+    <li><strong>Integração com meios de pagamento</strong> — Stripe ou PagSeguro para cobrança no momento da reserva e política de reembolso automático.</li>
+    <li><strong>Sincronização com agendas externas</strong> — integração com a API do Google Calendar para reflexo automático dos agendamentos.</li>
+    <li><strong>Arquitetura multi-tenant para modelo SaaS</strong> — múltiplos estabelecimentos com isolamento total de dados em uma única instância.</li>
+    <li><strong>Inteligência artificial para otimização de agenda</strong> — modelos de ML treinados sobre histórico de agendamentos para sugestão de horários com maior probabilidade de confirmação.</li>
+  </ul>
+</section>
+
+<!-- ─── SEÇÃO 7 ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-7">
+  <div class="sec-label">Seção 7</div>
+  <h2>Conclusão</h2>
+
+  <p>O desenvolvimento do presente trabalho evidenciou, de forma prática e tangível, que o gerenciamento de projetos não é uma camada burocrática sobreposta ao desenvolvimento de software, mas sim a estrutura que determina se um projeto será concluído dentro do escopo, do prazo e com a qualidade esperada — ou se irá se perder em retrabalho, decisões tardias e funcionalidades mal delimitadas. Ao longo da elaboração do planejamento do AgendaJá, compreendemos que a diferença entre um projeto bem-sucedido e um projeto caótico frequentemente não está na capacidade técnica do desenvolvedor, mas na qualidade das decisões tomadas antes de a primeira linha de código ser escrita.</p>
+  <p>A construção da Estrutura Analítica do Projeto nos obrigou a decompor o trabalho em unidades gerenciáveis antes de qualquer implementação, tornando visíveis dependências e complexidades que, de outra forma, só seriam percebidas no momento errado — no meio da execução. O cronograma explicitou as relações de precedência entre os módulos e revelou que funcionalidades aparentemente independentes, como o motor de agendamento e os relatórios, estão acopladas por dados: os relatórios de no-show só fazem sentido se o domínio central já estiver estável. A gestão de riscos, por sua vez, nos fez antecipar problemas concretos — como a complexidade do controle de concorrência via <em>lock</em> otimista, a configuração do SMTP em ambiente de testes e a pressão do calendário acadêmico — e planejar respostas antes que eles se materializassem, em vez de reagir a eles sob pressão.</p>
+  <p>Entre as dificuldades que antecipamos para a fase de execução, três se destacam como as mais prováveis e com maior potencial de impacto no cronograma. A primeira é a <strong>delimitação precisa do escopo</strong>: ainda que as exclusões tenham sido documentadas explicitamente na Seção 4.1, a tentação de incorporar funcionalidades adicionais é real e persistente — o <em>scope creep</em> silencioso é, provavelmente, o risco mais subestimado em projetos de software de qualquer porte. A segunda dificuldade esperada é a <strong>estimativa de prazo para o motor de agendamento</strong>: o controle de concorrência com <em>lock</em> otimista exige compreensão profunda do comportamento transacional do JPA, e os cenários de teste para validar o comportamento sob carga concorrente real são intrinsecamente difíceis de reproduzir de forma determinística. A terceira é o <strong>equilíbrio entre cobertura de testes e prazo</strong>: atingir 80% de cobertura não é apenas uma questão de escrever mais testes, mas de identificar quais caminhos de código são críticos o suficiente para justificar o esforço de teste, especialmente quando o cronograma pressiona.</p>
+  <p>A principal transformação que a disciplina de Gerenciamento de Projetos nos proporcionou pode ser sintetizada em uma mudança de postura: de <em>"vou começar codando e vejo o que aparece"</em> para <em>"vou planejar, documentar, identificar riscos e só então executar com clareza"</em>. Essa mudança não é trivial para quem tem perfil técnico, porque a codificação imediata gera uma sensação de progresso que o planejamento não oferece a curto prazo. No entanto, a experiência de estruturar este projeto segundo os fundamentos do PMBOK e das metodologias ágeis demonstrou que o tempo investido em planejamento é recuperado com juros na execução — em forma de menos retrabalho, decisões mais rápidas diante de imprevistos e entregas mais alinhadas com o que foi acordado. No contexto profissional real, onde projetos de software frequentemente falham não por falta de competência técnica, mas por escopo mal definido, prazos irreais e riscos ignorados, as ferramentas e práticas estudadas nesta disciplina representam um diferencial concreto e imediato para qualquer desenvolvedor que deseje atuar além do código.</p>
+</section>
+
+<!-- ─── REFERÊNCIAS ─────────────────────────────────────── -->
+<section class="doc-section" id="sec-refs" style="border-top-color:#637898">
+  <div class="sec-label">Referências</div>
+  <h2>Referências Bibliográficas</h2>
+  <p>Spring Framework Documentation. Disponível em: <em>https://docs.spring.io/spring-boot/docs/current/reference/html/</em>. Acesso em: jun. 2026.</p>
+  <p>PostgreSQL Documentation. Disponível em: <em>https://www.postgresql.org/docs/</em>. Acesso em: jun. 2026.</p>
+ 
+</section>
+
+</main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="page-footer">
+      AgendaJá — API de Agendamento Inteligente de Serviços &nbsp;|&nbsp; Herik Patric Davi da Silva &nbsp;|&nbsp; UTFPR — Sistemas de Informação &nbsp;|&nbsp; Junho de 2026
+    </footer>
+
+  </div><!-- /.main-content -->
+</div><!-- /.page-layout -->
+
+<!-- Botão de abrir sidebar (mobile) -->
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir menu">☰</button>
+<!-- Overlay da sidebar (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Voltar ao topo -->
+<button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<!-- Script compartilhado -->
+<script src="app.js"></script>
+</body>
+</html>

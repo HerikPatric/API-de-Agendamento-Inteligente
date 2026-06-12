@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figura 3 — Matriz de Riscos · AgendaJá</title>
+<style>
+:root{
+  --navy:#0d2137;--blue:#1565c0;--blue-mid:#1976d2;--sky:#e3f0ff;--sky-light:#f0f7ff;
+  --text:#1a202c;--sub:#4a5568;--border:#c9daea;
+  --crit-bg:#b71c1c;--alto-bg:#c62828;--mod-bg:#ef6c00;--amb-bg:#f9a825;--low-bg:#388e3c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f7fafd;color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));padding:18px 32px;display:flex;align-items:center;gap:20px}
+header a{color:#fff;text-decoration:none;font-size:.85rem;padding:6px 14px;border:1px solid rgba(255,255,255,.4);border-radius:4px;transition:background .15s}
+header a:hover{background:rgba(255,255,255,.15)}
+header h1{color:#fff;font-size:1.05rem;font-weight:600;flex:1;text-align:center}
+header span{font-size:.8rem;color:rgba(255,255,255,.7);min-width:90px;text-align:right}
+main{max-width:960px;margin:32px auto;padding:0 24px 60px}
+h2{font-size:1.1rem;color:var(--navy);margin-bottom:20px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+
+/* === MATRIX === */
+.matrix-wrap{overflow-x:auto;margin-bottom:36px}
+.matrix{border-collapse:separate;border-spacing:6px;width:100%;min-width:620px}
+.matrix th{font-size:.78rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:center}
+.matrix th.axis-row{text-align:right;padding-right:12px;white-space:nowrap;font-size:.8rem;color:var(--navy)}
+.matrix th.corner{background:none}
+.matrix td{border-radius:8px;padding:14px 10px;vertical-align:top;min-width:140px;position:relative;transition:transform .15s,box-shadow .15s;cursor:default}
+.matrix td:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.level{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:rgba(255,255,255,.22);color:#fff;margin-bottom:6px}
+.risk-tag{display:inline-block;font-size:.73rem;background:rgba(255,255,255,.18);color:#fff;border-radius:4px;padding:3px 7px;margin:2px 2px 0 0;line-height:1.3;font-weight:500}
+.risk-tag strong{font-weight:700}
+.empty-cell{background:#e8edf2!important;border:1.5px dashed #b0bec5}
+.empty-cell::after{content:'—';color:#90a4ae;font-size:1.2rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* colors */
+.c-crit{background:var(--crit-bg)}
+.c-alto{background:var(--alto-bg)}
+.c-modp{background:#d84315}
+.c-mod{background:var(--mod-bg)}
+.c-amb{background:var(--amb-bg)}
+.c-low{background:var(--low-bg)}
+
+/* === LEGEND === */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--sub)}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+/* === TABLE === */
+.risk-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.risk-table thead th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-weight:600;font-size:.78rem}
+.risk-table tbody tr:nth-child(even){background:var(--sky-light)}
+.risk-table tbody tr:hover{background:var(--sky)}
+.risk-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;color:#fff}
+.badge-crit{background:var(--crit-bg)}
+.badge-alto{background:var(--alto-bg)}
+.badge-mod{background:var(--mod-bg)}
+.badge-amb{background:var(--amb-bg)}
+.badge-low{background:var(--low-bg)}
+.badge-prob-alta{background:#6a1b9a}
+.badge-prob-media{background:#1565c0}
+.badge-prob-baixa{background:#00838f}
+.badge-imp-alto{background:#c62828}
+.badge-imp-medio{background:#e65100}
+.badge-imp-baixo{background:#558b2f}
+
+footer{text-align:center;padding:16px;font-size:.8rem;color:var(--sub);border-top:1px solid var(--border);margin-top:8px}
+@media(prefers-color-scheme:dark){
+  body{background:#0f1923;color:#e2e8f0}
+  header{background:linear-gradient(135deg,#060d14,var(--navy))}
+  main{color:#e2e8f0}
+  h2{color:#90caf9;border-color:#1e3a5f}
+  .matrix th{color:#94a3b8}
+  .matrix th.axis-row{color:#90caf9}
+  .empty-cell{background:#1e2d3d!important;border-color:#2d4a6e}
+  .empty-cell::after{color:#4a6080}
+  .leg-item{color:#94a3b8}
+  .risk-table thead th{background:#1565c0}
+  .risk-table tbody tr:nth-child(even){background:#111e2d}
+  .risk-table tbody tr:hover{background:#1a2d44}
+  .risk-table td{border-color:#1e3a5f;color:#e2e8f0}
+  footer{color:#64748b;border-color:#1e3a5f}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="agendaja.html">← Voltar ao documento</a>
+  <h1>Figura 3 — Matriz de Riscos</h1>
+  <span>AgendaJá · UTFPR</span>
+</header>
+<main>
+
+<h2>Mapa de Calor — Probabilidade × Impacto</h2>
+
+<div class="matrix-wrap">
+<table class="matrix" aria-label="Matriz de riscos">
+  <thead>
+    <tr>
+      <th class="corner"></th>
+      <th style="text-align:center;color:#558b2f">Impacto Baixo</th>
+      <th style="text-align:center;color:#e65100">Impacto Médio</th>
+      <th style="text-align:center;color:#c62828">Impacto Alto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Alta Probabilidade -->
+    <tr>
+      <th class="axis-row" style="color:#6a1b9a">Alta Prob.</th>
+      <!-- Alta × Baixo = Moderado (empty) -->
+      <td class="c-mod empty-cell" aria-label="Alta/Baixo – sem riscos mapeados"></td>
+      <!-- Alta × Médio = Alto → R03 -->
+      <td class="c-alto" aria-label="Alta probabilidade / Impacto médio – Nível Alto">
+        <span class="level">Alto</span><br>
+        <span class="risk-tag"><strong>R03</strong> Sobrecarga acadêmica</span>
+      </td>
+      <!-- Alta × Alto = Crítico → R01 -->
+      <td class="c-crit" aria-label="Alta probabilidade / Impacto alto – Nível Crítico">
+        <span class="level">Crítico</span><br>
+        <span class="risk-tag"><strong>R01</strong> Race condition / lock otimista</span>
+      </td>
+    </tr>
+    <!-- Média Probabilidade -->
+    <tr>
+      <th class="axis-row" style="color:#1565c0">Média Prob.</th>
+      <!-- Média × Baixo = Moderado → R06 -->
+      <td class="c-mod" aria-label="Média probabilidade / Impacto baixo – Nível Moderado">
+        <span class="level">Moderado</span><br>
+        <span class="risk-tag"><strong>R06</strong> Testcontainers degradado</span>
+      </td>
+      <!-- Média × Médio = Alto → R04, R09, R10 -->
+      <td class="c-modp" aria-label="Média probabilidade / Impacto médio – Nível Alto">
+        <span class="level">Alto</span><br>
+        <span class="risk-tag"><strong>R04</strong> SMTP bloqueado</span>
+        <span class="risk-tag"><strong>R09</strong> Modelagem BD</span>
+        <span class="risk-tag"><strong>R10</strong> Cobertura &lt; 80%</span>
+      </td>
+      <!-- Média × Alto = Crítico → R02 -->
+      <td class="c-crit" aria-label="Média probabilidade / Impacto alto – Nível Crítico">
+        <span class="level">Crítico</span><br>
+        <span class="risk-tag"><strong>R02</strong> Scope creep</span>
+      </td>
+    </tr>
+    <!-- Baixa Probabilidade -->
+    <tr>
+      <th class="axis-row" style="color:#00838f">Baixa Prob.</th>
+      <!-- Baixa × Baixo = Baixo → R07 -->
+      <td class="c-low" aria-label="Baixa probabilidade / Impacto baixo – Nível Baixo">
+        <span class="level">Baixo</span><br>
+        <span class="risk-tag"><strong>R07</strong> Dep. descontinuada</span>
+      </td>
+      <!-- Baixa × Médio = Moderado → R05 -->
+      <td class="c-amb" aria-label="Baixa probabilidade / Impacto médio – Nível Moderado">
+        <span class="level">Moderado</span><br>
+        <span class="risk-tag"><strong>R05</strong> CI / GitHub Actions</span>
+      </td>
+      <!-- Baixa × Alto = Moderado → R08, R11 -->
+      <td class="c-mod" aria-label="Baixa probabilidade / Impacto alto – Nível Moderado">
+        <span class="level">Moderado</span><br>
+        <span class="risk-tag"><strong>R08</strong> Mudança de requisito</span>
+        <span class="risk-tag"><strong>R11</strong> Docker indisponível</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="legend" aria-label="Legenda da matriz">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--crit-bg)"></div>Crítico</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#d84315"></div>Alto</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--mod-bg)"></div>Moderado</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--amb-bg)"></div>Baixo-Moderado</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--low-bg)"></div>Baixo</div>
+</div>
+
+<h2>Tabela de Riscos — Detalhamento</h2>
+<div style="overflow-x:auto">
+<table class="risk-table" aria-label="Detalhamento dos riscos">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Descrição</th>
+      <th>Tipo</th>
+      <th>Prob.</th>
+      <th>Impacto</th>
+      <th>Nível</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>R01</strong></td>
+      <td>Race condition em lock otimista gera overbooking sob carga alta</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-alta">Alta</span></td>
+      <td><span class="badge badge-imp-alto">Alto</span></td>
+      <td><span class="badge badge-crit">Crítico</span></td>
+    </tr>
+    <tr>
+      <td><strong>R02</strong></td>
+      <td>Scope creep por adição de funcionalidades não planejadas</td>
+      <td>Prazo</td>
+      <td><span class="badge badge-prob-media">Média</span></td>
+      <td><span class="badge badge-imp-alto">Alto</span></td>
+      <td><span class="badge badge-crit">Crítico</span></td>
+    </tr>
+    <tr>
+      <td><strong>R03</strong></td>
+      <td>Sobrecarga acadêmica comprimindo o cronograma</td>
+      <td>Prazo</td>
+      <td><span class="badge badge-prob-alta">Alta</span></td>
+      <td><span class="badge badge-imp-medio">Médio</span></td>
+      <td><span class="badge badge-alto">Alto</span></td>
+    </tr>
+    <tr>
+      <td><strong>R04</strong></td>
+      <td>Configuração do servidor SMTP falha por bloqueio de porta</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-media">Média</span></td>
+      <td><span class="badge badge-imp-medio">Médio</span></td>
+      <td><span class="badge badge-alto">Alto</span></td>
+    </tr>
+    <tr>
+      <td><strong>R05</strong></td>
+      <td>Falha no pipeline CI do GitHub Actions</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-baixa">Baixa</span></td>
+      <td><span class="badge badge-imp-medio">Médio</span></td>
+      <td><span class="badge badge-mod">Moderado</span></td>
+    </tr>
+    <tr>
+      <td><strong>R06</strong></td>
+      <td>Testcontainers com desempenho degradado sem Docker Desktop</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-media">Média</span></td>
+      <td><span class="badge badge-imp-baixo">Baixo</span></td>
+      <td><span class="badge badge-mod">Moderado</span></td>
+    </tr>
+    <tr>
+      <td><strong>R07</strong></td>
+      <td>Dependência descontinuada ou com breaking change</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-baixa">Baixa</span></td>
+      <td><span class="badge badge-imp-baixo">Baixo</span></td>
+      <td><span class="badge badge-low">Baixo</span></td>
+    </tr>
+    <tr>
+      <td><strong>R08</strong></td>
+      <td>Mudança de requisito pelo orientador após início do desenvolvimento</td>
+      <td>Prazo</td>
+      <td><span class="badge badge-prob-baixa">Baixa</span></td>
+      <td><span class="badge badge-imp-alto">Alto</span></td>
+      <td><span class="badge badge-mod">Moderado</span></td>
+    </tr>
+    <tr>
+      <td><strong>R09</strong></td>
+      <td>Modelagem do BD exigindo migrations destrutivas em fase avançada</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-media">Média</span></td>
+      <td><span class="badge badge-imp-medio">Médio</span></td>
+      <td><span class="badge badge-alto">Alto</span></td>
+    </tr>
+    <tr>
+      <td><strong>R10</strong></td>
+      <td>Cobertura de testes abaixo de 80% na entrega final</td>
+      <td>Qualidade</td>
+      <td><span class="badge badge-prob-media">Média</span></td>
+      <td><span class="badge badge-imp-medio">Médio</span></td>
+      <td><span class="badge badge-alto">Alto</span></td>
+    </tr>
+    <tr>
+      <td><strong>R11</strong></td>
+      <td>Indisponibilidade do Docker por atualização ou conflito de versão</td>
+      <td>Técnico</td>
+      <td><span class="badge badge-prob-baixa">Baixa</span></td>
+      <td><span class="badge badge-imp-alto">Alto</span></td>
+      <td><span class="badge badge-mod">Moderado</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</main>
+<footer>Figura 3 — Matriz de Riscos · Projeto AgendaJá · UTFPR — Sistemas de Informação</footer>
+</body>
+</html>

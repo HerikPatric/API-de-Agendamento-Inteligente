@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figura 5 — Modelo ER · AgendaJá</title>
+<style>
+:root{
+  --navy:#0d2137;--blue:#1565c0;--sky:#e3f0ff;--sky-light:#f0f7ff;
+  --text:#1a202c;--sub:#4a5568;--border:#c9daea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f7fafd;color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));padding:18px 32px;display:flex;align-items:center;gap:20px}
+header a{color:#fff;text-decoration:none;font-size:.85rem;padding:6px 14px;border:1px solid rgba(255,255,255,.4);border-radius:4px}
+header a:hover{background:rgba(255,255,255,.15)}
+header h1{color:#fff;font-size:1.05rem;font-weight:600;flex:1;text-align:center}
+header span{font-size:.8rem;color:rgba(255,255,255,.7);min-width:90px;text-align:right}
+main{max-width:900px;margin:24px auto;padding:0 20px 60px}
+h2{font-size:1rem;color:var(--navy);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.svg-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:#f9fbfe}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.li{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--sub)}
+.li-dot{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+footer{text-align:center;padding:16px;font-size:.8rem;color:var(--sub);border-top:1px solid var(--border);margin-top:16px}
+@media(prefers-color-scheme:dark){
+  body{background:#0f1923;color:#e2e8f0}
+  h2{color:#90caf9;border-color:#1e3a5f}
+  .svg-wrap{background:#111e2d;border-color:#1e3a5f}
+  .li{color:#94a3b8}
+  footer{color:#64748b;border-color:#1e3a5f}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="agendaja.html">← Voltar ao documento</a>
+  <h1>Figura 5 — Modelo Entidade-Relacionamento</h1>
+  <span>AgendaJá · UTFPR</span>
+</header>
+<main>
+<h2>Diagrama ER — Entidades JPA</h2>
+<div class="svg-wrap">
+<svg viewBox="0 0 820 870" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modelo ER do AgendaJá com sete entidades JPA"
+  style="width:100%;min-width:580px;display:block">
+
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#1565c0"/>
+  </marker>
+  <marker id="arr-n" markerWidth="10" markerHeight="8" refX="2" refY="4" orient="auto">
+    <path d="M10,0 L2,4 L10,8" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<!-- background -->
+<rect width="820" height="870" fill="#f9fbfe"/>
+
+<!-- ===== RELATIONSHIP LINES ===== -->
+<!-- stroke color: blue -->
+<g stroke="#1565c0" stroke-width="1.4" fill="none">
+
+  <!-- USUARIO → PROFISSIONAL (1:1) via left-bottom curve -->
+  <path d="M 370,186 C 370,215 155,225 155,252" marker-end="url(#arr)"/>
+  <!-- USUARIO → CLIENTE (1:1) via right-bottom curve -->
+  <path d="M 450,186 C 450,215 665,225 665,252" marker-end="url(#arr)"/>
+  <!-- PROFISSIONAL → SERVICO (1:N) near-vertical -->
+  <path d="M 130,374 C 130,400 115,418 115,444" marker-end="url(#arr)"/>
+  <!-- PROFISSIONAL → DISPONIBILIDADE (1:N) diagonal -->
+  <path d="M 190,374 C 190,405 350,420 350,444" marker-end="url(#arr)"/>
+  <!-- PROFISSIONAL → AGENDAMENTO (1:N) bezier right -->
+  <path d="M 255,313 C 355,313 385,510 484,510" marker-end="url(#arr)"/>
+  <!-- CLIENTE → AGENDAMENTO (1:N) near-straight down -->
+  <path d="M 665,348 C 665,370 645,380 640,394" marker-end="url(#arr)"/>
+  <!-- SERVICO → AGENDAMENTO (1:N) horizontal -->
+  <path d="M 230,524 C 330,524 370,524 484,524" marker-end="url(#arr)"/>
+  <!-- DISPONIBILIDADE → AGENDAMENTO (1:N) short horizontal -->
+  <path d="M 468,514 L 484,514" marker-end="url(#arr)"/>
+  <!-- AGENDAMENTO → NOTIFICACAO (1:N) near-vertical -->
+  <path d="M 600,622 C 600,650 600,668 600,700" marker-end="url(#arr)"/>
+
+</g>
+
+<!-- Cardinality labels -->
+<g font-family="'Segoe UI',system-ui,sans-serif" font-size="10" fill="#1565c0" font-weight="600">
+  <!-- USUARIO→PROFISSIONAL -->
+  <text x="378" y="195">1</text>
+  <text x="140" y="260">1</text>
+  <!-- USUARIO→CLIENTE -->
+  <text x="442" y="195">1</text>
+  <text x="668" y="260">1</text>
+  <!-- PROFISSIONAL→SERVICO -->
+  <text x="134" y="382">1</text>
+  <text x="118" y="456">N</text>
+  <!-- PROFISSIONAL→DISPONIBILIDADE -->
+  <text x="194" y="380">1</text>
+  <text x="352" y="457">N</text>
+  <!-- PROFISSIONAL→AGENDAMENTO -->
+  <text x="240" y="307">1</text>
+  <text x="470" y="508">N</text>
+  <!-- CLIENTE→AGENDAMENTO -->
+  <text x="668" y="360">1</text>
+  <text x="626" y="390">N</text>
+  <!-- SERVICO→AGENDAMENTO -->
+  <text x="234" y="518">1</text>
+  <text x="468" y="518">N</text>
+  <!-- DISPONIBILIDADE→AGENDAMENTO -->
+  <text x="472" y="508">1  N</text>
+  <!-- AGENDAMENTO→NOTIFICACAO -->
+  <text x="603" y="634">1</text>
+  <text x="603" y="698">N</text>
+</g>
+
+<!-- ===== ENTITY BOXES ===== -->
+<!-- Helper: each entity box has a dark header and attribute rows -->
+
+<!-- ─── USUARIO (x=295, y=20, w=220, h=166) ─── -->
+<g id="ent-usuario">
+  <rect x="295" y="20" width="220" height="166" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="295" y="20" width="220" height="32" rx="5" fill="#0d2137"/>
+  <rect x="295" y="44" width="220" height="8" fill="#0d2137"/>
+  <text x="405" y="41" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">USUARIO</text>
+  <!-- PK row -->
+  <rect x="295" y="52" width="220" height="19" fill="#fff8e1"/>
+  <line x1="295" y1="71" x2="515" y2="71" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="303" y="65" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="322" y="65" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="340" y="65" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- Rows -->
+  <line x1="295" y1="90" x2="515" y2="90" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="303" y="84" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">nome</text>
+  <text x="360" y="84" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+  <line x1="295" y1="109" x2="515" y2="109" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="303" y="103" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">email</text>
+  <text x="338" y="103" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String UNIQUE</text>
+  <line x1="295" y1="128" x2="515" y2="128" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="303" y="122" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">passwordHash</text>
+  <text x="390" y="122" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+  <line x1="295" y1="147" x2="515" y2="147" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="303" y="141" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">role</text>
+  <text x="327" y="141" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> ENUM(ADMIN,PROF.,CLI.)</text>
+  <line x1="295" y1="166" x2="515" y2="166" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="303" y="160" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">criadoEm</text>
+  <text x="357" y="160" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalDateTime</text>
+</g>
+
+<!-- ─── PROFISSIONAL (x=40, y=252, w=215, h=122) ─── -->
+<g id="ent-profissional">
+  <rect x="40" y="252" width="215" height="122" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="40" y="252" width="215" height="32" rx="5" fill="#1565c0"/>
+  <rect x="40" y="276" width="215" height="8" fill="#1565c0"/>
+  <text x="147" y="273" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">PROFISSIONAL</text>
+  <rect x="40" y="284" width="215" height="19" fill="#fff8e1"/>
+  <line x1="40" y1="303" x2="255" y2="303" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="48" y="297" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="67" y="297" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="82" y="297" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- FK row -->
+  <rect x="40" y="303" width="215" height="19" fill="#e3f0ff"/>
+  <line x1="40" y1="322" x2="255" y2="322" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="48" y="316" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="67" y="316" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">usuarioId</text>
+  <text x="124" y="316" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID →USUARIO</text>
+  <line x1="40" y1="341" x2="255" y2="341" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="48" y="335" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">especialidade</text>
+  <text x="130" y="335" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+  <line x1="40" y1="360" x2="255" y2="360" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="48" y="354" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">bio</text>
+  <text x="64" y="354" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+</g>
+
+<!-- ─── CLIENTE (x=570, y=252, w=200, h=96) ─── -->
+<g id="ent-cliente">
+  <rect x="570" y="252" width="200" height="96" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="570" y="252" width="200" height="32" rx="5" fill="#00838f"/>
+  <rect x="570" y="276" width="200" height="8" fill="#00838f"/>
+  <text x="670" y="273" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">CLIENTE</text>
+  <rect x="570" y="284" width="200" height="19" fill="#fff8e1"/>
+  <line x1="570" y1="303" x2="770" y2="303" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="578" y="297" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="597" y="297" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="612" y="297" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <rect x="570" y="303" width="200" height="19" fill="#e3f0ff"/>
+  <line x1="570" y1="322" x2="770" y2="322" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="578" y="316" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="597" y="316" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">usuarioId</text>
+  <text x="654" y="316" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID →USUARIO</text>
+  <line x1="570" y1="341" x2="770" y2="341" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="578" y="335" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">telefone</text>
+  <text x="627" y="335" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+</g>
+
+<!-- ─── SERVICO (x=20, y=444, w=210, h=162) ─── -->
+<g id="ent-servico">
+  <rect x="20" y="444" width="210" height="162" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="20" y="444" width="210" height="32" rx="5" fill="#2e7d32"/>
+  <rect x="20" y="468" width="210" height="8" fill="#2e7d32"/>
+  <text x="125" y="465" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">SERVICO</text>
+  <rect x="20" y="476" width="210" height="19" fill="#fff8e1"/>
+  <line x1="20" y1="495" x2="230" y2="495" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="28" y="489" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="47" y="489" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="62" y="489" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <rect x="20" y="495" width="210" height="19" fill="#e3f0ff"/>
+  <line x1="20" y1="514" x2="230" y2="514" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="28" y="508" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="47" y="508" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">profissionalId</text>
+  <text x="130" y="508" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <line x1="20" y1="533" x2="230" y2="533" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="28" y="527" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">nome</text>
+  <text x="57" y="527" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> String</text>
+  <line x1="20" y1="552" x2="230" y2="552" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="28" y="546" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">duracaoMinutos</text>
+  <text x="131" y="546" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> Integer</text>
+  <line x1="20" y1="571" x2="230" y2="571" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="28" y="565" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">preco</text>
+  <text x="58" y="565" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> BigDecimal</text>
+  <line x1="20" y1="590" x2="230" y2="590" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="28" y="584" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">ativo</text>
+  <text x="54" y="584" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> Boolean</text>
+</g>
+
+<!-- ─── DISPONIBILIDADE (x=250, y=444, w=218, h=140) ─── -->
+<g id="ent-disponibilidade">
+  <rect x="250" y="444" width="218" height="140" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="250" y="444" width="218" height="32" rx="5" fill="#4a148c"/>
+  <rect x="250" y="468" width="218" height="8" fill="#4a148c"/>
+  <text x="359" y="465" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">DISPONIBILIDADE</text>
+  <rect x="250" y="476" width="218" height="19" fill="#fff8e1"/>
+  <line x1="250" y1="495" x2="468" y2="495" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="258" y="489" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="277" y="489" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="292" y="489" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <rect x="250" y="495" width="218" height="19" fill="#e3f0ff"/>
+  <line x1="250" y1="514" x2="468" y2="514" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="258" y="508" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="277" y="508" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">profissionalId</text>
+  <text x="360" y="508" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <line x1="250" y1="533" x2="468" y2="533" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="258" y="527" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">diaSemana</text>
+  <text x="316" y="527" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> DayOfWeek ENUM</text>
+  <line x1="250" y1="552" x2="468" y2="552" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="258" y="546" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">horaInicio</text>
+  <text x="315" y="546" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalTime</text>
+  <line x1="250" y1="571" x2="468" y2="571" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="258" y="565" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">horaFim</text>
+  <text x="299" y="565" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalTime</text>
+</g>
+
+<!-- ─── AGENDAMENTO (x=484, y=394, w=238, h=228) ─── -->
+<g id="ent-agendamento">
+  <rect x="484" y="394" width="238" height="228" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="484" y="394" width="238" height="32" rx="5" fill="#b33000"/>
+  <rect x="484" y="418" width="238" height="8" fill="#b33000"/>
+  <text x="603" y="415" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">AGENDAMENTO</text>
+  <!-- PK -->
+  <rect x="484" y="426" width="238" height="19" fill="#fff8e1"/>
+  <line x1="484" y1="445" x2="722" y2="445" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="492" y="439" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="511" y="439" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="526" y="439" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- FK: profissionalId -->
+  <rect x="484" y="445" width="238" height="19" fill="#e3f0ff"/>
+  <line x1="484" y1="464" x2="722" y2="464" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="492" y="458" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="511" y="458" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">profissionalId</text>
+  <text x="594" y="458" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- FK: clienteId -->
+  <rect x="484" y="464" width="238" height="19" fill="#e3f0ff"/>
+  <line x1="484" y1="483" x2="722" y2="483" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="492" y="477" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="511" y="477" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">clienteId</text>
+  <text x="563" y="477" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- FK: servicoId -->
+  <rect x="484" y="483" width="238" height="19" fill="#e3f0ff"/>
+  <line x1="484" y1="502" x2="722" y2="502" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="492" y="496" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="511" y="496" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">servicoId</text>
+  <text x="557" y="496" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- regular fields -->
+  <line x1="484" y1="521" x2="722" y2="521" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="492" y="515" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">dataHoraInicio</text>
+  <text x="584" y="515" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalDateTime</text>
+  <line x1="484" y1="540" x2="722" y2="540" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="492" y="534" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">dataHoraFim</text>
+  <text x="573" y="534" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalDateTime</text>
+  <line x1="484" y1="559" x2="722" y2="559" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="492" y="553" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">status</text>
+  <text x="526" y="553" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> ENUM(PENDENTE,CONFIRM.,CANC.,COMP.)</text>
+  <line x1="484" y1="578" x2="722" y2="578" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="492" y="572" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">criadoEm</text>
+  <text x="545" y="572" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalDateTime</text>
+  <line x1="484" y1="597" x2="722" y2="597" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="492" y="591" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-style="italic">version</text>
+  <text x="533" y="591" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> Integer</text>
+  <text x="600" y="591" font-family="'Segoe UI',sans-serif" font-size="8.5" fill="#b33000">← lock otimista</text>
+</g>
+
+<!-- ─── NOTIFICACAO (x=486, y=700, w=230, h=140) ─── -->
+<g id="ent-notificacao">
+  <rect x="486" y="700" width="230" height="140" rx="5" fill="white" stroke="#c9daea" stroke-width="1.5"/>
+  <rect x="486" y="700" width="230" height="32" rx="5" fill="#5d4037"/>
+  <rect x="486" y="724" width="230" height="8" fill="#5d4037"/>
+  <text x="601" y="721" text-anchor="middle" fill="white" font-family="'Segoe UI',sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">NOTIFICACAO</text>
+  <!-- PK -->
+  <rect x="486" y="732" width="230" height="19" fill="#fff8e1"/>
+  <line x1="486" y1="751" x2="716" y2="751" stroke="#ede0b0" stroke-width="0.8"/>
+  <text x="494" y="745" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#b8860b" font-weight="700">PK</text>
+  <text x="513" y="745" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">id</text>
+  <text x="528" y="745" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <!-- FK -->
+  <rect x="486" y="751" width="230" height="19" fill="#e3f0ff"/>
+  <line x1="486" y1="770" x2="716" y2="770" stroke="#b3d1f0" stroke-width="0.8"/>
+  <text x="494" y="764" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1565c0" font-weight="700">FK</text>
+  <text x="513" y="764" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c" font-weight="600">agendamentoId</text>
+  <text x="607" y="764" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> UUID</text>
+  <line x1="486" y1="789" x2="716" y2="789" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="494" y="783" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">tipo</text>
+  <text x="516" y="783" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> ENUM(CONFIRM.,LEMBRETE,CANCEL.)</text>
+  <line x1="486" y1="808" x2="716" y2="808" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="494" y="802" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">enviadaEm</text>
+  <text x="551" y="802" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> LocalDateTime</text>
+  <line x1="486" y1="827" x2="716" y2="827" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="494" y="821" font-family="'Segoe UI',sans-serif" font-size="9.5" fill="#1a202c">sucesso</text>
+  <text x="534" y="821" font-family="'Segoe UI',sans-serif" font-size="9" fill="#6b7280"> Boolean</text>
+</g>
+
+</svg>
+</div>
+
+<div class="legend">
+  <div class="li"><div class="li-dot" style="background:#fff8e1;border:1px solid #f0d070"></div>PK — Chave Primária</div>
+  <div class="li"><div class="li-dot" style="background:#e3f0ff;border:1px solid #90b8e0"></div>FK — Chave Estrangeira</div>
+  <div class="li"><div class="li-dot" style="background:#1565c0"></div>Linha — Relacionamento (1:1 ou 1:N)</div>
+  <div class="li"><div class="li-dot" style="background:#fff8e1;border:1px solid #b33000"></div><em>version</em> — @Version para lock otimista</div>
+</div>
+</main>
+<footer>Figura 5 — Modelo ER · Projeto AgendaJá · UTFPR — Sistemas de Informação</footer>
+</body>
+</html>

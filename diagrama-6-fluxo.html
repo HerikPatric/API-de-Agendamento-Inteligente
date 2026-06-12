@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figura 6 — Fluxo de Agendamento · AgendaJá</title>
+<style>
+:root{
+  --navy:#0d2137;--blue:#1565c0;--sky:#e3f0ff;--sky-light:#f0f7ff;
+  --text:#1a202c;--sub:#4a5568;--border:#c9daea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f7fafd;color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));padding:18px 32px;display:flex;align-items:center;gap:20px}
+header a{color:#fff;text-decoration:none;font-size:.85rem;padding:6px 14px;border:1px solid rgba(255,255,255,.4);border-radius:4px;transition:background .15s}
+header a:hover{background:rgba(255,255,255,.15)}
+header h1{color:#fff;font-size:1.05rem;font-weight:600;flex:1;text-align:center}
+header span{font-size:.8rem;color:rgba(255,255,255,.7);min-width:90px;text-align:right}
+main{max-width:860px;margin:24px auto;padding:0 20px 60px}
+h2{font-size:1rem;color:var(--navy);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+
+.chart-wrap{background:#fff;border:1px solid var(--border);border-radius:8px;padding:24px 16px;overflow-x:auto;min-height:300px;display:flex;justify-content:center;align-items:flex-start}
+.chart-wrap .mermaid{width:100%;max-width:720px}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
+.li{display:flex;align-items:center;gap:8px;font-size:.79rem;color:var(--sub);padding:8px 12px;background:#fff;border-radius:5px;border:1px solid var(--border)}
+.li-shape{font-size:1rem}
+
+/* step list below */
+.step-list{margin-top:24px}
+.step-list table{width:100%;border-collapse:collapse;font-size:.82rem}
+.step-list thead th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;font-weight:600;font-size:.78rem}
+.step-list tbody tr:nth-child(even){background:var(--sky-light)}
+.step-list tbody tr:hover{background:var(--sky)}
+.step-list td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap}
+.b-ok{background:#1565c0}
+.b-err{background:#c62828}
+.b-async{background:#2e7d32}
+
+footer{text-align:center;padding:16px;font-size:.8rem;color:var(--sub);border-top:1px solid var(--border);margin-top:16px}
+@media(prefers-color-scheme:dark){
+  body{background:#0f1923;color:#e2e8f0}
+  h2{color:#90caf9;border-color:#1e3a5f}
+  .chart-wrap{background:#111e2d;border-color:#1e3a5f}
+  .li{background:#111e2d;border-color:#1e3a5f;color:#94a3b8}
+  .step-list thead th{background:#1565c0}
+  .step-list tbody tr:nth-child(even){background:#111e2d}
+  .step-list tbody tr:hover{background:#1a2d44}
+  .step-list td{border-color:#1e3a5f;color:#e2e8f0}
+  footer{color:#64748b;border-color:#1e3a5f}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="agendaja.html">← Voltar ao documento</a>
+  <h1>Figura 6 — Fluxo de Agendamento</h1>
+  <span>AgendaJá · UTFPR</span>
+</header>
+<main>
+<h2>Fluxo de Processamento — POST /agendamentos</h2>
+
+<div class="chart-wrap">
+  <div class="mermaid">
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#e3f0ff','primaryTextColor':'#0d2137','primaryBorderColor':'#1565c0','lineColor':'#1565c0','secondaryColor':'#fff3e0','tertiaryColor':'#fce4ec','edgeLabelBackground':'#f0f7ff','fontFamily':'Segoe UI, system-ui, sans-serif'}}}%%
+flowchart TD
+    A([🔵 POST /agendamentos]) --> B
+
+    B["🔒 JwtAuthenticationFilter\nvalida Bearer token"]
+    B --> C{Token válido?}
+    C -- ❌ Não --> E1["HTTP 401\nUnauthorized"]:::err
+    C -- ✅ Sim --> D
+
+    D["✅ Bean Validation\nvalida DTO de entrada"]
+    D --> F{Payload válido?}
+    F -- ❌ Não --> E2["HTTP 400\nBad Request"]:::err
+    F -- ✅ Sim --> G
+
+    G["📋 Consulta Disponibilidade\nprofissionalId + data/hora solicitada"]
+    G --> H{Profissional\ndisponível?}
+    H -- ❌ Não --> E3["HTTP 409\nConflict – fora da janela"]:::err
+    H -- ✅ Sim --> I
+
+    I["⏱ Verifica Conflito de Horário\nbusca agendamentos sobrepostos"]
+    I --> J{Horário livre?}
+    J -- ❌ Não --> E4["HTTP 409\nConflict – horário ocupado"]:::err
+    J -- ✅ Sim --> K
+
+    K["💾 Persiste Agendamento\n@Version = 0  ·  status = PENDENTE"]
+    K --> L{OptimisticLock\nException?}
+    L -- ⚠️ Sim --> E5["HTTP 409\nConflict – race condition"]:::err
+    L -- ✅ Não --> M
+
+    M["📧 NotificacaoService\n@Async – envia e-mail de confirmação"]
+    M --> N([🟢 HTTP 201 Created\nAgendamento confirmado])
+
+    classDef err fill:#ffebee,stroke:#c62828,color:#b71c1c,font-weight:bold
+    classDef default fill:#e3f0ff,stroke:#1565c0,color:#0d2137
+  </div>
+</div>
+
+<div class="legend">
+  <div class="li"><span class="li-shape">⬭</span>Oval — início / fim do fluxo</div>
+  <div class="li"><span class="li-shape">▭</span>Retângulo — etapa de processamento</div>
+  <div class="li"><span class="li-shape">◇</span>Losango — decisão / verificação</div>
+  <div class="li"><span class="li-shape">🔴</span>Caixas vermelhas — respostas de erro HTTP</div>
+</div>
+
+<div class="step-list">
+<table aria-label="Descrição das etapas do fluxo">
+  <thead>
+    <tr><th>#</th><th>Etapa</th><th>Componente</th><th>Tipo</th><th>Resposta de Erro</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Validação do JWT</td>
+      <td><code>JwtAuthenticationFilter</code></td>
+      <td><span class="badge b-ok">Segurança</span></td>
+      <td><span class="badge b-err">401 Unauthorized</span></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Validação do payload de entrada</td>
+      <td><code>@Valid AgendamentoRequestDTO</code></td>
+      <td><span class="badge b-ok">Validação</span></td>
+      <td><span class="badge b-err">400 Bad Request</span></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Consulta de disponibilidade do profissional</td>
+      <td><code>DisponibilidadeRepository</code></td>
+      <td><span class="badge b-ok">Lógica</span></td>
+      <td><span class="badge b-err">409 Conflict</span></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Verificação de conflito de horário</td>
+      <td><code>AgendamentoRepository</code></td>
+      <td><span class="badge b-ok">Lógica</span></td>
+      <td><span class="badge b-err">409 Conflict</span></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Persistência do agendamento com lock otimista</td>
+      <td><code>AgendamentoService · @Version</code></td>
+      <td><span class="badge b-ok">Persistência</span></td>
+      <td><span class="badge b-err">409 Conflict (race condition)</span></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Disparo assíncrono de notificação por e-mail</td>
+      <td><code>NotificacaoService @Async</code></td>
+      <td><span class="badge b-async">Async</span></td>
+      <td>— (não bloqueia resposta)</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Resposta de sucesso com recurso criado</td>
+      <td><code>AgendamentoController</code></td>
+      <td><span class="badge b-async">Resposta</span></td>
+      <td><span class="badge b-async">201 Created</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+</main>
+<footer>Figura 6 — Fluxo de Agendamento · Projeto AgendaJá · UTFPR — Sistemas de Informação</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 55,
+      padding: 15
+    },
+    themeVariables: {
+      primaryColor: '#e3f0ff',
+      primaryTextColor: '#0d2137',
+      primaryBorderColor: '#1565c0',
+      lineColor: '#1565c0',
+      secondaryColor: '#fff3e0',
+      tertiaryColor: '#fce4ec',
+      edgeLabelBackground: '#f0f7ff',
+      fontFamily: "'Segoe UI', system-ui, sans-serif",
+      fontSize: '13px'
+    }
+  });
+</script>
+</body>
+</html>
